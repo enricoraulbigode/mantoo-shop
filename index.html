@@ -149,6 +149,52 @@ section.block{padding-block:72px}
 .rail .card{scroll-snap-align:start}
 @media(max-width:980px){.rail{grid-auto-columns:calc((100% - 2*14px)/3);gap:14px}}
 @media(max-width:620px){.rail{grid-auto-columns:64%;gap:12px}.rowh .rarr{display:none}}
+
+/* ---- coleções de estação (verão / natal / inverno) ---- */
+section.season{padding-block:64px 8px}
+.season-banner{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--char);min-height:340px;display:flex;align-items:flex-end;isolation:isolate}
+.season-banner{aspect-ratio:21/8.4;min-height:340px}
+.season-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.season-media img{width:100%;height:118%;object-fit:cover;object-position:70% 50%;display:block;margin-top:-9%;animation:sKen 22s ease-in-out infinite alternate;transform-origin:70% 50%}
+.season-banner svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.season-banner svg.fx{opacity:.7}
+.sun-glint{position:absolute;right:22.5%;top:58%;width:22%;aspect-ratio:1;transform:translate(50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffffff55 0%,#ffffff14 35%,transparent 65%);mix-blend-mode:screen;animation:sGlint 6s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes sKen{from{scale:1}to{scale:1.07}}
+@keyframes sGlint{0%,100%{opacity:.55;scale:1}50%{opacity:1;scale:1.12}}
+.season-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0b0cf0 0%,#0b0b0cb8 30%,transparent 60%),linear-gradient(0deg,#0b0b0c99 0%,transparent 40%)}
+.season-copy{padding:34px 34px 30px;max-width:520px;display:grid;gap:12px}
+.season-copy h2{font-family:var(--f-display);font-weight:500;font-size:clamp(46px,6.4vw,92px);line-height:.92;margin:0;letter-spacing:.01em}
+.season-copy h2 i{font-style:italic;font-weight:400}
+.season-copy p{margin:0;color:var(--ash);max-width:400px}
+.season-copy .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.season .vrow{margin-top:22px}
+.scene .s-line{stroke:var(--bone);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scene .s-fill{fill:var(--bone)}
+.scene .s-ink{fill:var(--ink)}
+.scene .s-char2{fill:var(--char-2)}
+.scene .waves{animation:sWave 7s linear infinite}
+.scene .waves.b{animation-duration:11s;opacity:.55}
+.scene .palm{transform-box:fill-box;transform-origin:50% 100%;animation:sSway 5.5s ease-in-out infinite}
+.scene .palm.b{animation-duration:6.8s;animation-delay:-2s}
+.scene .snow{animation:sSnow 14s linear infinite}
+.scene .snow.b{animation-duration:22s;opacity:.5}
+.scene .twinkle{transform-box:fill-box;transform-origin:center;animation:sTw 3.2s ease-in-out infinite}
+.scene .birds{animation:sBirds 9s ease-in-out infinite}
+@keyframes sWave{to{transform:translateX(-120px)}}
+@keyframes sSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(2deg)}}
+@keyframes sSnow{from{transform:translateY(0)}to{transform:translateY(400px)}}
+@keyframes sTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.6}}
+@keyframes sBirds{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-8px)}}
+@media(prefers-reduced-motion:reduce){.scene *,.season-media img,.sun-glint{animation:none!important}}
+@media(max-width:760px){.season-banner{min-height:440px;aspect-ratio:auto;align-items:flex-end}.season-media img{object-position:78% 50%}.sun-glint{right:30%;top:40%;width:44%}.season-banner::after{background:linear-gradient(0deg,#0b0b0cf2 0%,#0b0b0cb0 40%,transparent 72%)}.season-copy{padding:22px 20px 22px}}
+/* painel: escolha de peças da coleção */
+.seas-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:340px;overflow:auto;padding:2px}
+.seas-pick label{display:grid;gap:5px;font-size:11.5px;line-height:1.25;color:var(--ash);cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:6px;position:relative}
+.seas-pick label:has(input:checked){border-color:var(--bone);color:var(--bone)}
+.seas-pick img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--studio);border-radius:3px}
+.seas-pick input{position:absolute;top:10px;left:10px;accent-color:#f1f1ef}
+.seas-box{border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px}
+.seas-box h3{font-family:var(--f-display);font-weight:500;font-size:26px;margin:0}
 .seg button{white-space:nowrap;flex:0 0 auto}
 .subchips{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;padding-bottom:2px}
 .subchips .chip{flex:0 0 auto}
@@ -435,6 +481,8 @@ code.k{font-family:var(--f-mono);font-size:12px;background:var(--char-2);padding
       </div>
     </section>
 
+    <div id="estacoes"></div>
+
     <section class="block wrap" id="destaques" hidden style="padding-bottom:0">
       <div class="inner">
         <div class="sec-head"><div><div class="mono muted">Últimos 7 dias</div><h2>Destaques da semana</h2></div><p>As peças que mais saíram nesta semana. A lista muda sozinha conforme as vendas.</p></div>
@@ -602,10 +650,10 @@ async function boot(){
     // Sem acesso ao banco (ex.: prévia isolada) → dados de exemplo
     try{
       const r = await fetch("demo.json"); if(!r.ok) throw 0;
-      products = await r.json(); DEMO = true; $("#demoBar").hidden = false;
+      products = await r.json(); DEMO = true; $("#demoBar").hidden = false; settings.seasons = {verao:{on:true}};
     }catch{ products = []; }
   }
-  renderChrome(); renderChips(); renderGrid(); renderWeekly(); renderHero(); updateBagCount(); route();
+  renderChrome(); renderChips(); renderGrid(); renderSeasons(); renderWeekly(); renderHero(); updateBagCount(); route();
 }
 
 /* ============ vitrine ============ */
@@ -622,7 +670,7 @@ function renderChrome(){
   if(c.length) $("#supportLine").innerHTML = "Fale com a gente: "+c.join(" · ")+".";
   $("#dropCount").textContent = products.length;
   const has = g => products.some(p=>groupOf(p.category)===g);
-  $("#nav").innerHTML = (weekly.length?`<a href="#destaques" data-scroll="destaques">Destaques</a>`:"") + Object.keys(GROUPS).filter(has).map(g=>`<a href="#colecao" data-group="${g}">${GROUPS[g].label}</a>`).join("") + `<a href="#colecao" data-group="todos">Todos os produtos</a>`;
+  $("#nav").innerHTML = activeSeasons().map(k=>`<a href="#estacao-${k}" data-scroll="estacao-${k}">${SEASONS[k].label}</a>`).join("") + (weekly.length?`<a href="#destaques" data-scroll="destaques">Destaques</a>`:"") + Object.keys(GROUPS).filter(has).map(g=>`<a href="#colecao" data-group="${g}">${GROUPS[g].label}</a>`).join("") + `<a href="#colecao" data-group="todos">Todos os produtos</a>`;
 }
 function renderChips(){
   const counts = {}; products.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
@@ -666,8 +714,8 @@ function renderGrid(){
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">${products.length?"Nenhuma peça encontrada com esse filtro.":"Nenhum produto cadastrado ainda."}</div>`;
   if(!reduced && window.gsap) gsap.from("#grid .card",{y:24,opacity:0,duration:.7,stagger:.04,ease:"power3.out",clearProps:"all"});
 }
-function railsInit(){
-  $$("#grid .rail").forEach(r=>{
+function railsInit(sel="#grid .rail"){
+  $$(sel).forEach(r=>{
     let down=false, sx=0, sl=0, moved=false;
     r.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; down=true; moved=false; sx=e.clientX; sl=r.scrollLeft; });
     r.addEventListener("pointermove",e=>{ if(!down) return; const dx=e.clientX-sx; if(Math.abs(dx)>4){ moved=true; r.classList.add("drag"); } r.scrollLeft=sl-dx; });
@@ -675,6 +723,48 @@ function railsInit(){
     r.addEventListener("pointerup",up); r.addEventListener("pointerleave",up);
     r.addEventListener("click",e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
   });
+}
+/* ============ coleções de estação ============ */
+const SEASONS = {
+  verao:  { label:"Verão",   kicker:"Coleção de estação · Verão",   title:"Mantoo <i>Verão</i>",   sub:"Regatas, bermudas, chinelos e óculos pra encarar o calor do jeito Mantoo.", cats:["regatas","bermudas","chinelos","oculos","bones"] },
+  natal:  { label:"Natal",   kicker:"Coleção de estação · Natal",   title:"Mantoo <i>Natal</i>",   sub:"Presentes que acertam: correntes, pulseiras, relógios e conjuntos pra noite de Natal.", cats:["correntes","colares","pulseiras","aneis","relogios","conjuntos"] },
+  inverno:{ label:"Inverno", kicker:"Coleção de estação · Inverno", title:"Mantoo <i>Inverno</i>", sub:"Moletons pesados, jaquetas e calças pra quando a temperatura cai.", cats:["moletons","jaquetas","calcas","toucas"] }
+};
+const seasonCfg = k => ({ on:false, title:"", sub:"", slugs:[], ...((settings.seasons||{})[k]||{}) });
+const seasonSuggest = k => products.filter(p=>SEASONS[k].cats.includes(p.category)).map(p=>p.slug);
+const seasonItems = k => { const c=seasonCfg(k); const sl = c.slugs?.length ? c.slugs : seasonSuggest(k); return sl.map(s=>products.find(p=>p.slug===s)).filter(Boolean); };
+const activeSeasons = () => Object.keys(SEASONS).filter(k=>seasonCfg(k).on && seasonItems(k).length);
+
+const STAR = "M0 -26C3 -7 7 -3 26 0C7 3 3 7 0 26C-3 7 -7 3 -26 0C-7 -3 -3 -7 0 -26Z";
+function snowDots(n, seed){ let x=seed, out=""; const r=()=>{ x=(x*9301+49297)%233280; return x/233280; };
+  for(let i=0;i<n;i++){ const cx=Math.round(r()*1200), cy=Math.round(r()*400), rr=(r()*1.8+.8).toFixed(1); out+=`<circle cx="${cx}" cy="${cy}" r="${rr}"/><circle cx="${cx}" cy="${cy-400}" r="${rr}"/>`; } return out; }
+function sceneHTML(k){
+  const snow = k==="verao" ? "" : `<svg class="scene fx" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="snow b s-fill">${snowDots(60,k==="natal"?7:11)}</g><g class="snow s-fill">${snowDots(45,k==="natal"?3:5)}</g></svg>`;
+  const shine = k==="verao" ? `<span class="sun-glint" aria-hidden="true"></span>` : "";
+  return `<div class="season-media"><img src="estacoes/${k}.webp" alt="" loading="lazy" decoding="async" data-par="24"></div>${snow}${shine}`;
+}
+function renderSeasons(){
+  const host = $("#estacoes"); if(!host) return;
+  const ks = activeSeasons();
+  host.innerHTML = ks.map(k=>{ const S=SEASONS[k], c=seasonCfg(k), ps=seasonItems(k);
+    const title = c.title ? esc(c.title) : S.title, sub = c.sub ? esc(c.sub) : esc(S.sub);
+    return `<section class="season wrap" id="estacao-${k}" aria-label="${esc(S.label)}"><div class="inner">
+      <div class="season-banner is-${k}">${sceneHTML(k)}
+        <div class="season-copy"><div class="mono muted">${esc(S.kicker)}</div><h2>${title}</h2><p>${sub}</p>
+          <div class="row"><a class="btn sm" href="#estacao-${k}-pecas" data-scroll="estacao-${k}-pecas"><span>Ver a coleção →</span></a><span class="mono muted">${ps.length} ${ps.length===1?"peça":"peças"}</span></div></div>
+      </div>
+      <div class="vrow" id="estacao-${k}-pecas"><div class="rowh"><h3>${esc(S.label)} <span class="mono muted" style="font-size:11px;letter-spacing:.2em">${ps.length}</span></h3>
+        <div class="racts">${ps.length>2?`<button class="rarr" data-rail="-1" aria-label="Voltar">←</button><button class="rarr" data-rail="1" aria-label="Avançar">→</button>`:""}</div></div>
+        <div class="rail">${ps.map(cardHTML).join("")}</div></div>
+    </div></section>`; }).join("");
+  railsInit("#estacoes .rail");
+  if(!reduced && window.gsap && window.ScrollTrigger && ks.length){
+    gsap.registerPlugin(ScrollTrigger);
+    $$("#estacoes .season").forEach(sec=>{
+      $$("[data-par]",sec).forEach(g=>gsap.fromTo(g,{y:-(+g.dataset.par)},{y:+g.dataset.par,ease:"none",scrollTrigger:{trigger:sec,start:"top bottom",end:"bottom top",scrub:.6}}));
+      gsap.fromTo($(".season-copy",sec).children,{y:26,opacity:0},{y:0,opacity:1,duration:.8,stagger:.08,ease:"power3.out",scrollTrigger:{trigger:sec,start:"top 80%",toggleActions:"play none none reverse"}});
+    });
+  }
 }
 const HERO_SLUG = "moletom-knit-vintage-preto";
 let heroDone = false;
@@ -874,7 +964,7 @@ function route(){
   if(h.startsWith("#p-")){ show("v-product"); renderPDP(decodeURIComponent(h.slice(3))); scrollTo(0,0); return; }
   if(location.hash==="#checkout"){ show("v-checkout"); const ck=store.get("mantoo_ck",{}); for(const [k,v] of Object.entries(ck)){ const el=$(`#coForm [name="${k}"]`); if(el && !el.value) el.value=v; } renderSummary(); scrollTo(0,0); return; }
   show("v-home"); wordmarkIntro();
-  if(["#colecao","#como","#trocas","#destaques"].includes(h)) setTimeout(()=>$(h)?.scrollIntoView({behavior:reduced?"auto":"smooth"}),30);
+  if(["#colecao","#como","#trocas","#destaques"].includes(h) || h.startsWith("#estacao-")) setTimeout(()=>$(h)?.scrollIntoView({behavior:reduced?"auto":"smooth"}),30);
 }
 addEventListener("hashchange", route);
 document.addEventListener("click", e => {
@@ -1344,6 +1434,18 @@ function configView(){
       <div class="f"><label for="p-txt">Texto do balão</label><input id="p-txt" value="${esc(S.promo_text||settings.promo_text||"Black Friday · até 40% OFF")}" maxlength="60"></div>
       <div><button class="btn sm" id="savePromo"><span>Salvar balão</span></button></div>
     </div>
+    <div class="panel"><h2>Coleções de estação</h2>
+      <p>Cada coleção aparece na página inicial, logo abaixo do topo, com a ilustração da estação e as peças escolhidas. Ligue e desligue quando quiser. Se não marcar nenhuma peça, a loja escolhe sozinha pelas categorias.</p>
+      ${Object.keys(SEASONS).map(k=>{ const S=SEASONS[k], c=seasonCfg(k), chosen=new Set(c.slugs?.length?c.slugs:seasonSuggest(k)); const ord=Object.keys(GROUPS).flatMap(g=>GROUPS[g].cats); const list=[...products].sort((a,b)=>(ord.indexOf(a.category)+1||99)-(ord.indexOf(b.category)+1||99));
+        return `<div class="seas-box" data-season="${k}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Mantoo ${esc(S.label)}</h3><label class="switch"><input type="checkbox" data-s-on ${c.on?"checked":""}> Ligada na loja</label></div>
+          <div class="two"><div class="f"><label>Título</label><input data-s-title value="${esc(c.title||"")}" placeholder="Mantoo ${esc(S.label)}" maxlength="40"></div>
+            <div class="f"><label>Frase</label><input data-s-sub value="${esc(c.sub||"")}" placeholder="${esc(S.sub)}" maxlength="140"></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="mono muted" data-s-count>${chosen.size} peças</span><button class="linkbtn" data-s-sug>Sugestão automática</button><button class="linkbtn" data-s-all>Marcar todas</button><button class="linkbtn" data-s-none>Desmarcar todas</button></div>
+          <div class="seas-pick">${list.map(p=>`<label><input type="checkbox" value="${esc(p.slug)}" ${chosen.has(p.slug)?"checked":""}><img src="${esc(coverOf(p))}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(p.name)}</label>`).join("")}</div>
+        </div>`; }).join("")}
+      <div><button class="btn sm" id="saveSeasons"><span>Salvar coleções</span></button></div>
+    </div>
     <div class="panel"><h2>WhatsApp automático · Z-API</h2>
       <p>Sem isso, o painel abre o WhatsApp com a mensagem pronta e vocês só tocam em enviar. Com a Z-API ligada, as mensagens saem sozinhas: “pedido recebido” logo depois do pagamento e cada mudança de status, junto com o e-mail. Crie uma conta em z-api.io, conecte o WhatsApp da loja pelo QR Code e copie os dados da instância.</p>
       <div class="two"><div class="f"><label for="z-inst">ID da instância ${dot("zapi_instance")}</label><input id="z-inst" autocomplete="off"></div>
@@ -1380,6 +1482,16 @@ function configView(){
   $("#hookBtn").onclick = async () => { const b=$("#hookBtn"); b.disabled=true; const r=await callFn("stripe-setup"); b.disabled=false; if(r.demo) return toast("Prévia: na loja publicada o webhook é criado no seu Stripe."); if(r.ok){ toast(`Webhook conectado (${r.livemode?"modo real":"modo teste"}).`); loadTab(); } else toast(r.error||"Falhou.",true); };
   $("#saveGmail").onclick = async () => { const u=$("#k-guser").value.trim(), p=$("#k-gpass").value.trim(); if(!u&&!p) return toast("Preencha o Gmail e a senha de app.",true); let ok=true; if(u) ok=await saveKey("gmail_user",u); if(ok&&p) ok=await saveKey("gmail_app_password",p); if(ok){ toast("Gmail salvo."); loadTab(); } };
   $("#testMail").onclick = async () => { const b=$("#testMail"); b.disabled=true; const r=await callFn("test-email"); b.disabled=false; if(r.demo) return toast("Prévia: nenhum e-mail sai daqui."); toast(r.ok?"E-mail de teste enviado para "+r.to+".":"Falhou: "+(r.error==="EMAIL_NAO_CONFIGURADO"?"configure o Gmail acima.":r.error), !r.ok); };
+  $$(".seas-box").forEach(b=>{ const k=b.dataset.season, cnt=()=>$("[data-s-count]",b).textContent=$$(".seas-pick input:checked",b).length+" peças";
+    $$(".seas-pick input",b).forEach(i=>i.onchange=cnt);
+    $("[data-s-sug]",b).onclick=()=>{ const sg=new Set(seasonSuggest(k)); $$(".seas-pick input",b).forEach(i=>i.checked=sg.has(i.value)); cnt(); };
+    $("[data-s-all]",b).onclick=()=>{ $$(".seas-pick input",b).forEach(i=>i.checked=true); cnt(); };
+    $("[data-s-none]",b).onclick=()=>{ $$(".seas-pick input",b).forEach(i=>i.checked=false); cnt(); }; });
+  $("#saveSeasons").onclick = async () => { const val={}; $$(".seas-box").forEach(b=>{ val[b.dataset.season]={ on:$("[data-s-on]",b).checked, title:$("[data-s-title]",b).value.trim(), sub:$("[data-s-sub]",b).value.trim(), slugs:$$(".seas-pick input:checked",b).map(i=>i.value) }; });
+    if(Object.values(val).some(v=>v.on && !v.slugs.length)) return toast("Marque pelo menos uma peça na coleção ligada.",true);
+    if(!DEMO){ const {error}=await sb.from("settings").update({seasons:val}).eq("id",1); if(error) return toast(error.message,true); }
+    settings.seasons=val; renderSeasons(); renderChrome(); const on=Object.keys(val).filter(k=>val[k].on).map(k=>SEASONS[k].label);
+    toast(on.length?"Salvo. Na loja agora: "+on.join(", ")+".":"Salvo. Nenhuma coleção de estação ligada."+(DEMO?" (prévia)":"")); };
   $("#savePromo").onclick = async () => { const txt=$("#p-txt").value.trim()||"Black Friday"; settings.promo_text=txt; if(!DEMO){ const {error}=await sb.from("settings").update({promo_text:txt}).eq("id",1); if(error) return toast(error.message,true); } await setPromo($("#p-on").checked); };
   $("#saveZapi").onclick = async () => { const a=$("#z-inst").value.trim(), b=$("#z-tok").value.trim(), c=$("#z-ctok").value.trim(); if(!a&&!b&&!c) return toast("Preencha os dados da Z-API.",true); let ok=true; if(a) ok=await saveKey("zapi_instance",a); if(ok&&b) ok=await saveKey("zapi_token",b); if(ok&&c) ok=await saveKey("zapi_client_token",c); if(ok){ toast("WhatsApp salvo."); await loadWaStatus(); loadTab(); } };
   $("#testZapi").onclick = async () => { const ph=$("#z-test").value.replace(/\D/g,""); if(ph.length<10) return toast("Coloque um número com DDD.",true); const r=await callFn("test-whatsapp",{phone:ph}); if(r.demo) return toast("Prévia: nada é enviado daqui."); toast(r.ok?"Mensagem de teste enviada.":"Falhou: "+(r.error==="WHATSAPP_NAO_CONFIGURADO"?"salve os dados da Z-API primeiro.":r.error), !r.ok); };
