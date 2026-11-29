@@ -732,7 +732,8 @@ const SEASONS = {
 };
 const seasonCfg = k => ({ on:false, title:"", sub:"", slugs:[], ...((settings.seasons||{})[k]||{}) });
 const seasonSuggest = k => products.filter(p=>SEASONS[k].cats.includes(p.category)).map(p=>p.slug);
-const seasonItems = k => { const c=seasonCfg(k); const sl = c.slugs?.length ? c.slugs : seasonSuggest(k); return sl.map(s=>products.find(p=>p.slug===s)).filter(Boolean); };
+const seasonSlugs = k => { const c=seasonCfg(k); if(c.slugs?.length && !c.add && !c.remove) return c.slugs; const rm=new Set(c.remove||[]); return [...new Set([...seasonSuggest(k),...(c.add||[])])].filter(s=>!rm.has(s)); };
+const seasonItems = k => seasonSlugs(k).map(s=>products.find(p=>p.slug===s)).filter(Boolean);
 const activeSeasons = () => Object.keys(SEASONS).filter(k=>seasonCfg(k).on && seasonItems(k).length);
 
 const STAR = "M0 -26C3 -7 7 -3 26 0C7 3 3 7 0 26C-3 7 -7 3 -26 0C-7 -3 -3 -7 0 -26Z";
@@ -1435,8 +1436,8 @@ function configView(){
       <div><button class="btn sm" id="savePromo"><span>Salvar balão</span></button></div>
     </div>
     <div class="panel"><h2>Coleções de estação</h2>
-      <p>Cada coleção aparece na página inicial, logo abaixo do topo, com a ilustração da estação e as peças escolhidas. Ligue e desligue quando quiser. Se não marcar nenhuma peça, a loja escolhe sozinha pelas categorias.</p>
-      ${Object.keys(SEASONS).map(k=>{ const S=SEASONS[k], c=seasonCfg(k), chosen=new Set(c.slugs?.length?c.slugs:seasonSuggest(k)); const ord=Object.keys(GROUPS).flatMap(g=>GROUPS[g].cats); const list=[...products].sort((a,b)=>(ord.indexOf(a.category)+1||99)-(ord.indexOf(b.category)+1||99));
+      <p>Cada coleção aparece na página inicial, logo abaixo do topo, com a ilustração da estação e as peças escolhidas. Ligue e desligue quando quiser. Peças novas das categorias da estação (ex.: regatas e bermudas no Verão) entram sozinhas; as que você desmarcar ficam de fora.</p>
+      ${Object.keys(SEASONS).map(k=>{ const S=SEASONS[k], c=seasonCfg(k), chosen=new Set(seasonSlugs(k)); const ord=Object.keys(GROUPS).flatMap(g=>GROUPS[g].cats); const list=[...products].sort((a,b)=>(ord.indexOf(a.category)+1||99)-(ord.indexOf(b.category)+1||99));
         return `<div class="seas-box" data-season="${k}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Mantoo ${esc(S.label)}</h3><label class="switch"><input type="checkbox" data-s-on ${c.on?"checked":""}> Ligada na loja</label></div>
           <div class="two"><div class="f"><label>Título</label><input data-s-title value="${esc(c.title||"")}" placeholder="Mantoo ${esc(S.label)}" maxlength="40"></div>
@@ -1487,8 +1488,8 @@ function configView(){
     $("[data-s-sug]",b).onclick=()=>{ const sg=new Set(seasonSuggest(k)); $$(".seas-pick input",b).forEach(i=>i.checked=sg.has(i.value)); cnt(); };
     $("[data-s-all]",b).onclick=()=>{ $$(".seas-pick input",b).forEach(i=>i.checked=true); cnt(); };
     $("[data-s-none]",b).onclick=()=>{ $$(".seas-pick input",b).forEach(i=>i.checked=false); cnt(); }; });
-  $("#saveSeasons").onclick = async () => { const val={}; $$(".seas-box").forEach(b=>{ val[b.dataset.season]={ on:$("[data-s-on]",b).checked, title:$("[data-s-title]",b).value.trim(), sub:$("[data-s-sub]",b).value.trim(), slugs:$$(".seas-pick input:checked",b).map(i=>i.value) }; });
-    if(Object.values(val).some(v=>v.on && !v.slugs.length)) return toast("Marque pelo menos uma peça na coleção ligada.",true);
+  $("#saveSeasons").onclick = async () => { const val={}; $$(".seas-box").forEach(b=>{ val[b.dataset.season]={ on:$("[data-s-on]",b).checked, title:$("[data-s-title]",b).value.trim(), sub:$("[data-s-sub]",b).value.trim() }; const k=b.dataset.season, sel=new Set($$(".seas-pick input:checked",b).map(i=>i.value)), sug=new Set(seasonSuggest(k)); val[k].add=[...sel].filter(x=>!sug.has(x)); val[k].remove=[...sug].filter(x=>!sel.has(x)); val[k].n=sel.size; });
+    if(Object.values(val).some(v=>v.on && !v.n)) return toast("Marque pelo menos uma peça na coleção ligada.",true);
     if(!DEMO){ const {error}=await sb.from("settings").update({seasons:val}).eq("id",1); if(error) return toast(error.message,true); }
     settings.seasons=val; renderSeasons(); renderChrome(); const on=Object.keys(val).filter(k=>val[k].on).map(k=>SEASONS[k].label);
     toast(on.length?"Salvo. Na loja agora: "+on.join(", ")+".":"Salvo. Nenhuma coleção de estação ligada."+(DEMO?" (prévia)":"")); };
