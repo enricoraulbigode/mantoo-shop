@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mantoo Shop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mantoo Shop · streetwear, tênis e acessórios com frete grátis para todo o Brasil. Balneário Camboriú – SC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: galeria noturna. Vitrine em grade de "estúdios" claros sobre preto profundo; painel interno em duas colunas (lista + ficha do pedido) */
+:root{
+  --ink:#0b0b0c;      /* fundo */
+  --char:#151517;     /* superfícies */
+  --char-2:#1c1c1f;
+  --line:#2a2a2d;     /* divisórias */
+  --ash:#8d8d92;      /* texto secundário */
+  --bone:#f1f1ef;     /* texto principal */
+  --studio:#e4e4e2;   /* fundo das fotos */
+  --ok:#7fd6a4; --warn:#e9c46a; --bad:#ef7a6b; --info:#8fb7ff;
+  --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease:cubic-bezier(.22,.8,.22,1);
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  --gutR:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+.wrap{padding-left:var(--gut);padding-right:var(--gutR)}
+.inner{max-width:1320px;margin:0 auto}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:var(--ash)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{text-wrap:balance}
+.view{display:none}.view.on{display:block}
+
+/* ---------- aviso de prévia ---------- */
+.demo-bar{background:var(--warn);color:#1a1405;font-size:12.5px;padding:8px 0;text-align:center}
+.demo-bar b{font-weight:700}
+
+/* ---------- topo ---------- */
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--ink)}
+.ticker-track{display:inline-flex;gap:48px;padding:9px 0;animation:tick 40s linear infinite}
+.ticker-track span{display:inline-flex;gap:48px;align-items:center;color:var(--ash)}
+.ticker-track b{color:var(--bone);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;gap:12px}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--ash);font-size:13px;letter-spacing:.04em;position:relative;transition:color .25s}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--bone)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--bone);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:24px;width:auto}
+.brand span{font-family:var(--f-display);font-weight:600;letter-spacing:.42em;font-size:17px;margin-right:-.42em;white-space:nowrap}
+.brand small{font-family:var(--f-mono);font-size:9px;letter-spacing:.3em;color:var(--ash);margin-left:-4px}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+.icon-btn{background:none;border:1px solid var(--line);height:38px;min-width:38px;border-radius:19px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:13px;transition:border-color .25s,background .25s}
+.icon-btn:hover{border-color:var(--bone)}
+.bag-count{font-family:var(--f-mono);font-size:11px;background:var(--bone);color:var(--ink);border-radius:9px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;transition:transform .35s var(--ease)}
+.bag-count.bump{transform:scale(1.35)}
+@media (max-width:860px){.nav{display:none}.bar{grid-template-columns:auto 1fr}.actions{grid-column:2}}
+@media (max-width:420px){.brand small{display:none}.hide-sm{display:none}}
+
+/* ---------- balão de promoção ---------- */
+.promo-balloon{display:inline-flex;align-items:center;gap:10px;background:var(--bone);color:var(--ink);text-decoration:none;border-radius:999px;padding:9px 16px 9px 12px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:22px;position:relative;animation:pbFloat 3.4s ease-in-out infinite;box-shadow:0 10px 30px -12px #f1f1ef66}
+.promo-balloon::after{content:"";position:absolute;left:26px;bottom:-6px;width:12px;height:12px;background:var(--bone);transform:rotate(45deg);border-radius:2px}
+.promo-balloon .pb-dot{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pbPulse 1.6s ease-in-out infinite}
+.promo-balloon .pb-arr{transition:transform .3s var(--ease)}
+.promo-balloon:hover .pb-arr{transform:translateX(3px)}
+@keyframes pbFloat{50%{transform:translateY(-4px)}}
+@keyframes pbPulse{50%{opacity:.25;transform:scale(.7)}}
+.promo-sw{font-size:12.5px;color:var(--ash)}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding-block:56px 48px}
+.eyebrow{display:flex;gap:14px;align-items:center;color:var(--ash)}
+.eyebrow i{flex:0 0 36px;height:1px;background:var(--ash)}
+.wordmark{font-family:var(--f-display);font-weight:500;font-size:clamp(56px,10.4vw,170px);line-height:.86;letter-spacing:.06em;margin:22px 0 10px;text-transform:uppercase;white-space:nowrap}
+.wordmark .ch{display:inline-block;will-change:transform}
+.wordmark-sub{font-family:var(--f-mono);letter-spacing:.6em;font-size:clamp(11px,1.3vw,14px);color:var(--ash);margin:0 0 26px}
+.lead{max-width:470px;color:var(--ash);font-size:16px;margin:0 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{--b:var(--bone);display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 26px;border-radius:26px;border:1px solid var(--b);background:var(--b);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:translateY(0)}
+.btn:hover{color:var(--bone)}
+.btn.ghost{background:transparent;color:var(--bone)}
+.btn.ghost::before{background:var(--bone)}
+.btn.ghost:hover{color:var(--ink)}
+.btn.sm{height:40px;padding:0 18px;font-size:13px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn .arr{transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.hero-piece{position:relative;width:100%;max-width:520px;aspect-ratio:1/1.05;justify-self:end;perspective:1100px;cursor:pointer}
+.hero-piece .disc{position:absolute;left:50%;top:47%;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32%,#f6f6f4 0%,var(--studio) 46%,#bdbdbb 100%);box-shadow:0 40px 90px -30px #000,inset 0 -18px 40px #0000001f}
+.hero-piece .ring{position:absolute;left:50%;top:47%;width:96%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.hero-piece .ring svg{width:100%;height:100%;animation:spin 38s linear infinite}
+.hero-piece .ring text{fill:var(--ash);font-family:var(--f-mono);font-size:10.5px;letter-spacing:3.2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-piece .tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.hero-piece .float{position:absolute;left:13%;top:6%;width:74%;will-change:transform}
+.hero-piece .float img{width:100%;height:auto;filter:drop-shadow(0 28px 30px #0000008c) drop-shadow(0 4px 6px #00000059)}
+.hero-piece .shadow{position:absolute;left:27%;bottom:4%;width:46%;height:6%;border-radius:50%;background:radial-gradient(closest-side,#000000b3,transparent);filter:blur(4px)}
+.hero-piece .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff2e 50%,transparent 60%);background-size:250% 100%;mix-blend-mode:soft-light}
+.hero-piece .label{position:absolute;left:4%;bottom:10%;display:flex;flex-direction:column;gap:2px;background:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:6px;transition:border-color .3s}
+.hero-piece:hover .label{border-color:var(--bone)}
+.hero-piece .label b{font-weight:600;font-size:14px}
+.hero-piece .label .go{display:inline-flex;gap:6px;align-items:center}
+.hero-piece .spec{position:absolute;left:0;top:6%;color:var(--ash);display:grid;gap:4px}
+.hero-piece .spec i{display:block;width:44px;height:1px;background:var(--ash)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;padding-block:36px 40px}.hero-piece{justify-self:center;max-width:380px;margin-top:6px}.hero-piece .spec{display:none}.hero-piece .label{bottom:2%;left:0}}
+
+/* ---------- vitrine ---------- */
+section.block{padding-block:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-family:var(--f-display);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1;margin:8px 0 0;letter-spacing:.01em}
+.sec-head p{max-width:420px;color:var(--ash);margin:0}
+.filters{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:var(--char);padding:4px;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+#grid.is-rows{display:flex;flex-direction:column;gap:44px}
+.vrow{display:block;min-width:0}
+.rowh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+.rowh h3{font-family:var(--f-serif,"Cormorant Garamond",serif);font-weight:500;font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:.01em}
+.rowh .racts{display:flex;gap:8px;align-items:center}
+.rowh .see{background:none;border:0;color:var(--ash);font-size:13px;cursor:pointer;padding:6px 0}
+.rowh .see:hover{color:var(--bone)}
+.rowh .rarr{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--bone);cursor:pointer;font-size:15px}
+.rowh .rarr:hover{border-color:var(--bone)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding-bottom:4px;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail .card{scroll-snap-align:start}
+@media(max-width:980px){.rail{grid-auto-columns:calc((100% - 2*14px)/3);gap:14px}}
+@media(max-width:620px){.rail{grid-auto-columns:64%;gap:12px}.rowh .rarr{display:none}}
+.seg button{white-space:nowrap;flex:0 0 auto}
+.subchips{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;padding-bottom:2px}
+.subchips .chip{flex:0 0 auto}
+.seg button{background:none;border:0;border-radius:999px;height:36px;padding:0 16px;font-size:13.5px;color:var(--ash);transition:all .25s}
+.seg button:hover{color:var(--bone)}
+.seg button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.seg .n,.chip .n{font-family:var(--f-mono);font-size:10px;margin-left:6px;opacity:.6}
+.subchips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+#chips{display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0;max-width:100%}
+.rank{position:absolute;right:8px;top:8px;background:var(--bone);color:var(--ink);border-radius:3px;padding:4px 7px;z-index:2}
+.weekly{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;height:36px;padding:0 15px;font-size:13px;color:var(--ash);transition:all .25s}
+.chip:hover{color:var(--bone);border-color:var(--ash)}
+.chip[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.chip .n{font-family:var(--f-mono);font-size:10px;margin-left:6px;opacity:.6}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;height:36px;padding:0 14px;min-width:0}
+.search input{background:none;border:0;outline:0;width:160px;font-size:13px;min-width:0}
+@media (max-width:560px){.search{margin-left:0;width:100%}.search input{width:100%}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-width:0}
+.card .ph{position:relative;aspect-ratio:4/5;background:var(--studio);border-radius:4px;overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.card .ph img.b{opacity:0}
+.card:hover .ph img.a{transform:scale(1.04)}
+.card:hover .ph img.b{opacity:1;transform:scale(1.04)}
+.card .tag{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bone);border-radius:3px;padding:4px 7px;z-index:2}
+.card .quick{position:absolute;left:8px;right:8px;bottom:8px;height:40px;border-radius:20px;border:0;background:var(--bone);color:var(--ink);font-weight:600;font-size:13px;z-index:2;transform:translateY(130%);transition:transform .45s var(--ease)}
+.card:hover .quick,.card:focus-within .quick{transform:none}
+@media (hover:none){.card .quick{display:none}}
+.card .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:14px;font-weight:500;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.price b{font-weight:600}
+.price s{color:var(--ash);font-size:12px}
+.card .cat{color:var(--ash)}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:40px;text-align:center;color:var(--ash)}
+
+/* ---------- como funciona ---------- */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.how div{padding:26px 22px 0 0;border-right:1px solid var(--line);margin-right:22px}
+.how div:last-child{border-right:0}
+.how .mono{color:var(--ash)}
+.how h3{font-family:var(--f-display);font-weight:500;font-size:26px;margin:10px 0 6px}
+.how p{color:var(--ash);margin:0;font-size:14px}
+@media (max-width:860px){.how{grid-template-columns:1fr 1fr;gap:0}.how div{border-right:0;margin-right:0;padding-right:12px;padding-bottom:22px}}
+@media (max-width:480px){.how{grid-template-columns:1fr}}
+.policy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.policy div{background:var(--char);border-radius:6px;padding:22px}
+.policy h4{margin:0 0 6px;font-size:14px}
+.policy p{margin:0;color:var(--ash);font-size:13.5px}
+@media (max-width:760px){.policy{grid-template-columns:1fr}}
+
+/* ---------- rodapé ---------- */
+footer.foot{border-top:1px solid var(--line);padding-block:44px calc(32px + env(safe-area-inset-bottom,0px))}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.foot .big{font-family:var(--f-display);font-size:clamp(40px,7vw,88px);letter-spacing:.14em;line-height:.9;margin:0}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--ash);font-size:13.5px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--bone)}
+.foot-bottom{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ash)}
+
+/* ---------- produto ---------- */
+.pdp{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding-block:28px 72px}
+.back{background:none;border:0;color:var(--ash);padding:18px 0 0;display:inline-flex;gap:8px;align-items:center}
+.back:hover{color:var(--bone)}
+.gallery{display:grid;grid-template-columns:72px 1fr;gap:12px;align-self:start;position:sticky;top:84px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{border:1px solid transparent;padding:0;border-radius:3px;overflow:hidden;background:var(--studio);aspect-ratio:4/5}
+.thumbs button[aria-current="true"]{border-color:var(--bone)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.stage{aspect-ratio:4/5;background:var(--studio);border-radius:4px;overflow:hidden;position:relative}
+.stage img{width:100%;height:100%;object-fit:cover}
+.info{display:flex;flex-direction:column;gap:18px;min-width:0}
+.info h1{font-family:var(--f-display);font-weight:500;font-size:clamp(36px,4.4vw,56px);line-height:1;margin:6px 0 0}
+.info .price b{font-size:22px}
+.info .off{background:var(--bone);color:var(--ink);border-radius:3px;padding:3px 6px}
+.opt-label{display:flex;justify-content:space-between;color:var(--ash)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:50px;height:44px;border:1px solid var(--line);background:none;border-radius:4px;padding:0 12px;font-size:13px;transition:all .2s}
+.sizes button:hover{border-color:var(--ash)}
+.sizes button[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.sizes.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.perks{border-top:1px solid var(--line);display:grid;gap:0}
+.perks div{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ash)}
+.perks b{color:var(--bone);font-weight:500}
+@media (max-width:860px){.pdp{grid-template-columns:1fr;gap:22px}.gallery{position:static;grid-template-columns:1fr}.thumbs{flex-direction:row;order:2;overflow-x:auto}.thumbs button{flex:0 0 64px}}
+
+/* ---------- sacola ---------- */
+.scrim{position:fixed;inset:0;background:#000a;z-index:70;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--char);z-index:71;transform:translateX(102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 20px}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:var(--f-display);font-weight:500;font-size:30px;margin:0}
+.bag-list{flex:1;overflow:auto;padding:8px 0}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.line img{width:64px;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:var(--studio)}
+.line h4{margin:0;font-size:13.5px;font-weight:500}
+.line .muted{font-size:12.5px}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:16px;margin-top:8px;align-items:center}
+.qty button{background:none;border:0;width:30px;height:28px}
+.qty span{min-width:20px;text-align:center;font-size:13px}
+.rm{background:none;border:0;color:var(--ash);font-size:12px;text-decoration:underline;padding:0;margin-left:10px}
+.bag-foot{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;gap:12px}
+.ship-ok{color:var(--ok)}
+
+/* ---------- checkout ---------- */
+.co{display:grid;grid-template-columns:1fr 400px;gap:40px;padding-block:28px 80px;align-items:start}
+.co h1{font-family:var(--f-display);font-weight:500;font-size:clamp(36px,4vw,52px);margin:6px 0 4px}
+fieldset{border:0;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+legend{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin-bottom:12px;padding:0}
+.f{display:flex;flex-direction:column;gap:6px;grid-column:span 6;min-width:0}
+.f.s3{grid-column:span 3}.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}
+.f label{font-size:12.5px;color:var(--ash)}
+.f input,.f select,.f textarea{background:var(--char);border:1px solid var(--line);border-radius:6px;height:46px;padding:0 13px;outline:0;transition:border-color .2s;width:100%;min-width:0}
+.f textarea{height:auto;padding:11px 13px;resize:vertical;min-height:88px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--bone)}
+.f input[aria-invalid="true"]{border-color:var(--bad)}
+.f .hint{font-size:12px;color:var(--ash)}
+@media (max-width:620px){.f.s3,.f.s2,.f.s4{grid-column:span 6}}
+.summary{background:var(--char);border-radius:8px;padding:22px;position:sticky;top:84px;display:grid;gap:12px}
+.summary h3{margin:0;font-size:14px;font-weight:600}
+.form-err{color:var(--bad);font-size:13.5px;min-height:1em}
+.secure{display:flex;gap:10px;align-items:center;color:var(--ash);font-size:12.5px}
+@media (max-width:960px){.co{grid-template-columns:1fr}.summary{position:static}}
+
+/* ---------- confirmação ---------- */
+.done{min-height:62vh;display:grid;place-items:center;text-align:center;padding-block:60px}
+.done h1{font-family:var(--f-display);font-weight:500;font-size:clamp(40px,6vw,76px);margin:10px 0}
+.done p{color:var(--ash);max-width:480px;margin:0 auto 24px}
+.seal{width:76px;height:76px;border-radius:50%;border:1px solid var(--bone);display:grid;place-items:center;margin:0 auto}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--bone);color:var(--ink);padding:12px 18px;border-radius:24px;z-index:99;font-size:13.5px;font-weight:500;transition:transform .45s var(--ease);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast.err{background:var(--bad)}
+
+/* =================== PAINEL =================== */
+#admin{min-height:100vh}
+.adm-top{display:flex;justify-content:space-between;align-items:center;height:60px;border-bottom:1px solid var(--line);gap:12px}
+.adm-top .brand span{font-size:15px}
+.tabs{display:flex;gap:4px;background:var(--char);padding:4px;border-radius:999px;overflow-x:auto}
+.tabs button{background:none;border:0;border-radius:999px;height:34px;padding:0 16px;font-size:13px;color:var(--ash);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--bone);color:var(--ink)}
+.tabs .badge{font-family:var(--f-mono);font-size:10px;background:var(--warn);color:#1a1405;border-radius:8px;padding:1px 6px;margin-left:6px}
+.login{max-width:380px;margin:9vh auto;display:grid;gap:14px}
+.login h1{font-family:var(--f-display);font-weight:500;font-size:44px;margin:0}
+.linkbtn{background:none;border:0;color:var(--ash);text-decoration:underline;padding:0;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--char);border-radius:8px;padding:16px}
+.kpi .v{font-size:24px;font-weight:600;margin-top:6px}
+.kpi.hot{box-shadow:inset 3px 0 0 var(--warn)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.split{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;padding-bottom:60px}
+@media (max-width:980px){.split{grid-template-columns:1fr}}
+.olist{display:grid;gap:8px}
+.ocard{background:var(--char);border:1px solid transparent;border-radius:8px;padding:13px 14px;text-align:left;display:grid;gap:6px;width:100%}
+.ocard[aria-current="true"]{border-color:var(--bone)}
+.ocard .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ocard .thumbs-row{display:flex;gap:4px}
+.ocard .thumbs-row img{width:30px;height:38px;object-fit:cover;border-radius:2px;background:var(--studio)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-aguardando_pagamento{color:var(--ash);background:#ffffff0d}
+.st-pago{color:var(--warn);background:#e9c46a1a}
+.st-comprado{color:var(--info);background:#8fb7ff1a}
+.st-em_casa{color:#ffb38a;background:#ffb38a1a}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 2px;align-items:start}
+.flow>div{display:block!important;height:auto!important;min-height:0!important}
+.flow div{border-radius:8px;padding:10px 10px 9px;background:var(--char-2);border:1px solid var(--line);font-size:12px;color:var(--ash);line-height:1.35}
+.flow div b{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;margin-bottom:3px}
+.flow .done{color:var(--bone);border-color:#3a3a3e}.flow .done b{color:var(--ok)}
+.flow .now{color:var(--bone);border-color:var(--bone);box-shadow:inset 0 -3px 0 var(--bone)}
+.step{background:var(--char-2);border:1px solid var(--line);border-radius:10px;padding:16px}
+.step.now{border-color:#5a5a60;box-shadow:inset 3px 0 0 var(--bone)}
+.step.off{opacity:.55}
+.chk{display:grid;gap:8px;margin:10px 0 4px}.chk label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--bone);cursor:pointer}.chk input{margin-top:2px;accent-color:var(--bone)}
+@media(max-width:620px){.flow{grid-template-columns:repeat(2,1fr)}}
+.st-enviado{color:#c4a7ff;background:#c4a7ff1a}
+.st-entregue{color:var(--ok);background:#7fd6a41a}
+.st-cancelado{color:var(--bad);background:#ef7a6b1a}
+.panel{background:var(--char);border-radius:10px;padding:22px;display:grid;gap:22px;min-width:0}
+.panel h2{font-family:var(--f-display);font-weight:500;font-size:34px;margin:0}
+.panel h3{margin:0 0 10px;font-size:12px;font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);font-weight:400}
+.buy{display:grid;grid-template-columns:72px 1fr;gap:14px;background:var(--char-2);border-radius:8px;padding:12px}
+.buy img{width:72px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--studio)}
+.buy .kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0}
+.buy .kv b{font-weight:600}
+.buy .note{font-size:12.5px;color:var(--ash)}
+.buy .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.copybox{background:var(--char-2);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative;overflow-wrap:anywhere}
+.copybox .cp{position:absolute;top:8px;right:8px}
+.mini{height:30px;border-radius:15px;border:1px solid var(--line);background:none;padding:0 12px;font-size:12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.mini:hover{border-color:var(--bone)}
+.mini.solid{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.mini.wa{background:#25d366;color:#05210f;border-color:#25d366}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .f{grid-column:auto}
+.panel .card h3{font-family:var(--f-body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--bone);margin:0}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.log{display:grid;gap:6px;font-size:12.5px}
+.log div{display:flex;gap:10px;color:var(--ash)}
+.log .ok{color:var(--ok)}.log .no{color:var(--bad)}
+.ptable{width:100%;border-collapse:collapse;font-size:13.5px}
+.ptable th{text-align:left;font-weight:400;color:var(--ash);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ptable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ptable img{width:40px;height:50px;object-fit:cover;border-radius:3px;background:var(--studio)}
+.ptable tr:hover td{background:#ffffff05}
+.tbl-wrap{overflow-x:auto;background:var(--char);border-radius:10px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.switch input{appearance:none;width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .2s;cursor:pointer;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bone);transition:transform .2s}
+.switch input:checked{background:var(--ok)}
+.switch input:checked::after{transform:translateX(14px)}
+.imgs-edit{display:flex;gap:8px;flex-wrap:wrap}
+.imgs-edit figure{margin:0;position:relative;width:72px}
+.imgs-edit img{width:72px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--studio)}
+.imgs-edit button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);font-size:12px;line-height:1}
+.calc{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ash)}
+.calc b{color:var(--ok)}
+.ship-box{background:var(--char-2);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:inset 3px 0 0 var(--ok)}
+.status-set{display:flex;gap:6px;flex-wrap:wrap}
+.status-set button{border:1px solid var(--line);background:none;border-radius:999px;height:34px;padding:0 13px;font-size:12.5px}
+.status-set button[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.cfg{display:grid;gap:18px;max-width:780px;padding-bottom:60px}
+.cfg .panel p{margin:0;color:var(--ash);font-size:13.5px}
+.ok-dot{color:var(--ok)}.no-dot{color:var(--bad)}
+code.k{font-family:var(--f-mono);font-size:12px;background:var(--char-2);padding:2px 6px;border-radius:4px}
+.bm{display:inline-flex;align-items:center;gap:8px;background:var(--warn);color:#1a1405;text-decoration:none;border-radius:6px;padding:9px 14px;font-weight:600;font-size:13px;cursor:grab}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="demoBar" class="demo-bar wrap" hidden><b>Prévia</b> · produtos reais com pedidos de exemplo. Na loja publicada tudo vem do banco ao vivo. <a href="#admin" id="demoAdm" style="font-weight:700;margin-left:6px">Abrir painel admin →</a><a href="#" data-home id="demoStore" style="font-weight:700;margin-left:6px" hidden>← Voltar para a loja</a></div>
+
+<!-- ======================= LOJA ======================= -->
+<div id="store">
+  <div class="ticker mono" aria-label="Frete grátis para todo o Brasil">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <header class="top wrap" id="topbar">
+    <div class="inner bar">
+      <nav class="nav" id="nav" aria-label="Categorias"></nav>
+      <a class="brand" href="#" data-home aria-label="Mantoo Shop, início">
+        <img src="logo.png" alt="" width="40" height="24"><span>MANTOO</span><small>SHOP</small>
+      </a>
+      <div class="actions">
+        <button class="icon-btn" id="openBag" aria-label="Abrir sacola">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="hide-sm">Sacola</span><span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- vitrine -->
+  <main class="view on" id="v-home">
+    <section class="hero wrap" id="inicio">
+      <div class="inner hero-grid">
+        <div>
+          <a class="promo-balloon" id="promoBalloon" href="#colecao" data-scroll="colecao" hidden><span class="pb-dot"></span><span id="promoText">Black Friday</span><span class="pb-arr">→</span></a>
+          <div class="eyebrow mono"><i></i>Mantoo Shop · <span id="dropCount">20</span> peças</div>
+          <h1 class="wordmark" id="wordmark" aria-label="Mantoo">MANTOO</h1>
+          <p class="wordmark-sub">S H O P</p>
+          <p class="lead">Streetwear, tênis, óculos e correntes escolhidos a dedo. Peças novas entram toda semana e o frete é grátis para todo o Brasil.</p>
+          <div class="cta-row">
+            <a class="btn" href="#colecao" data-scroll="colecao"><span>Ver o drop</span><span class="arr">→</span></a>
+            <a class="btn ghost" href="#como" data-scroll="como"><span>Como funciona</span></a>
+          </div>
+        </div>
+        <a class="hero-piece" id="heroPiece" href="#p-moletom-knit-vintage-preto" aria-label="Ver Moletom Knit Vintage">
+          <div class="tilt" id="heroTilt">
+            <div class="disc"><div class="sheen" id="heroSheen"></div></div>
+            <div class="ring" aria-hidden="true"><svg viewBox="0 0 300 300"><defs><path id="ringPath" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs><text><textPath href="#ringPath">MANTOO SHOP ✦ STREETWEAR ✦ FRETE GRÁTIS PARA TODO O BRASIL ✦ </textPath></text></svg></div>
+            <div class="shadow" id="heroShadow"></div>
+            <div class="float" id="heroFloat"><img src="hero-moletom.webp" alt="Moletom Knit Vintage preto" width="722" height="820"></div>
+          </div>
+          <div class="spec mono" aria-hidden="true"><i></i><span>Peça 01</span><span>Malha pesada</span><span>Corte baggy</span></div>
+          <div class="label"><span class="mono muted">Destaque do drop</span><b id="heroName">Moletom Knit Vintage</b><span class="go mono"><span id="heroPrice" class="tnum">R$ 399,90</span> · Ver peça →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="block wrap" id="destaques" hidden style="padding-bottom:0">
+      <div class="inner">
+        <div class="sec-head"><div><div class="mono muted">Últimos 7 dias</div><h2>Destaques da semana</h2></div><p>As peças que mais saíram nesta semana. A lista muda sozinha conforme as vendas.</p></div>
+        <div class="grid weekly" id="weeklyRow"></div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="colecao">
+      <div class="inner">
+        <div class="sec-head">
+          <div><div class="mono muted" id="gridCount">20 peças</div><h2>O drop</h2></div>
+          <p>Passe o mouse na peça para ver outro ângulo. Toque para abrir, escolher o tamanho e colocar na sacola.</p>
+        </div>
+        <div class="filters">
+          <div id="chips"></div>
+          <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar peça"></label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="como" style="padding-top:24px">
+      <div class="inner">
+        <div class="sec-head"><div><div class="mono muted">Frete grátis · todo o Brasil</div><h2>Como funciona</h2></div></div>
+        <div class="how">
+          <div><span class="mono">Passo 1</span><h3>Escolha</h3><p>Monte a sacola e preencha nome, e-mail, WhatsApp e endereço de entrega.</p></div>
+          <div><span class="mono">Passo 2</span><h3>Pague</h3><p>Pagamento seguro pelo Stripe. Você recebe a confirmação do pedido por e-mail na hora.</p></div>
+          <div><span class="mono">Passo 3</span><h3>Acompanhe</h3><p>Cada atualização do pedido chega por e-mail e WhatsApp, com código de rastreio quando sair para entrega.</p></div>
+          <div><span class="mono">Passo 4</span><h3>Receba</h3><p>Entrega em <span class="js-delivery">10 a 20 dias úteis</span>, sem pagar frete, em qualquer estado.</p></div>
+        </div>
+        <div class="policy" id="trocas">
+          <div><h4>Trocas e devoluções</h4><p>Você tem 7 dias corridos depois de receber para desistir da compra, como prevê o Código de Defesa do Consumidor. Fale com a gente pelo e-mail ou WhatsApp.</p></div>
+          <div><h4>Tamanhos</h4><p>As peças seguem a grade brasileira (PP a XGG). Modelagens oversized vestem mais largas; na dúvida, pergunte antes de comprar.</p></div>
+          <div><h4>Atendimento</h4><p id="supportLine">Responderemos pelo e-mail e WhatsApp informados na confirmação do pedido.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- produto -->
+  <main class="view wrap" id="v-product">
+    <div class="inner">
+      <button class="back mono" data-home>← Voltar ao drop</button>
+      <div class="pdp" id="pdp"></div>
+    </div>
+  </main>
+
+  <!-- checkout -->
+  <main class="view wrap" id="v-checkout">
+    <div class="inner">
+      <button class="back mono" data-home>← Continuar comprando</button>
+      <div class="co">
+        <form id="coForm" novalidate>
+          <div class="mono muted">Finalizar compra</div>
+          <h1>Entrega e contato</h1>
+          <p class="muted" style="margin:0 0 26px">Usamos o e-mail e o WhatsApp para mandar o status do pedido e o código de rastreio.</p>
+          <fieldset>
+            <legend>Seus dados</legend>
+            <div class="f"><label for="c-name">Nome completo</label><input id="c-name" name="customer_name" autocomplete="name" required></div>
+            <div class="f s3"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="f s3"><label for="c-phone">WhatsApp</label><input id="c-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required></div>
+            <div class="f s3"><label for="c-cpf">CPF</label><input id="c-cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required><span class="hint">Exigido pela transportadora para a entrega.</span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Endereço de entrega</legend>
+            <div class="f s2"><label for="c-cep">CEP</label><input id="c-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></div>
+            <div class="f s4"><label for="c-street">Rua</label><input id="c-street" name="street" autocomplete="address-line1" required></div>
+            <div class="f s2"><label for="c-number">Número</label><input id="c-number" name="address_number" required></div>
+            <div class="f s4"><label for="c-comp">Complemento <span class="muted">(opcional)</span></label><input id="c-comp" name="complement" autocomplete="address-line2"></div>
+            <div class="f s2"><label for="c-district">Bairro</label><input id="c-district" name="district" required></div>
+            <div class="f s3"><label for="c-city">Cidade</label><input id="c-city" name="city" autocomplete="address-level2" required></div>
+            <div class="f" style="grid-column:span 1"><label for="c-state">UF</label><input id="c-state" name="state" maxlength="2" autocomplete="address-level1" required></div>
+          </fieldset>
+          <p class="form-err" id="coErr" role="alert"></p>
+        </form>
+        <aside class="summary" id="coSummary"></aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- confirmação -->
+  <main class="view wrap" id="v-done">
+    <div class="inner done"><div id="doneBox"></div></div>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="inner">
+      <div class="foot-grid">
+        <p class="big">MANTOO</p>
+        <ul>
+          <li><a href="#como" data-scroll="como">Como funciona</a></li>
+          <li><a href="#trocas" data-scroll="trocas">Trocas e devoluções</a></li>
+          <li><a href="#admin">Área da loja</a></li>
+          <li id="footContact"></li>
+        </ul>
+      </div>
+      <div class="foot-bottom mono"><span>Mantoo Shop · Balneário Camboriú – SC</span><span>Frete grátis para todo o Brasil</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- sacola -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
+  <div class="drawer-head"><h2>Sacola</h2><button class="icon-btn" id="closeBag" aria-label="Fechar sacola">✕</button></div>
+  <div class="bag-list" id="bagList"></div>
+  <div class="bag-foot" id="bagFoot"></div>
+</aside>
+
+<!-- ======================= PAINEL ======================= -->
+<div id="admin" hidden>
+  <div class="wrap"><div class="inner adm-top">
+    <a class="brand" href="#" data-home><img src="logo.png" alt="" width="40" height="24"><span>MANTOO</span><small>PAINEL</small></a>
+    <div style="display:flex;gap:8px;align-items:center"><span class="mono muted hide-sm" id="admWho"></span><button class="mini" id="logout" hidden>Sair</button></div>
+  </div></div>
+  <div class="wrap"><div class="inner" id="admBody"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============ configuração ============ */
+const SB_URL = "https://oorrgneqokielhnmefst.supabase.co";
+const SB_KEY = "sb_publishable_r1WHR97qF-SZ2c4j1w-Hfg_0jy0z2e_";
+const FN = SB_URL + "/functions/v1/shop";
+
+const CATS = {moletons:"Moletons",camisetas:"Camisetas",camisas:"Camisas",regatas:"Regatas",conjuntos:"Conjuntos",calcas:"Calças",bermudas:"Bermudas",jaquetas:"Jaquetas",tenis:"Tênis",chinelos:"Chinelos",oculos:"Óculos",bones:"Bonés",toucas:"Toucas",correntes:"Correntes",colares:"Colares",pulseiras:"Pulseiras",aneis:"Anéis",relogios:"Relógios",bolsas:"Bolsas",meias:"Meias",outros:"Outros"};
+const GROUPS = {roupas:{label:"Roupas",cats:["moletons","camisetas","camisas","regatas","conjuntos","calcas","bermudas","jaquetas"]},calcados:{label:"Calçados",cats:["tenis","chinelos"]},acessorios:{label:"Acessórios",cats:["oculos","bones","toucas","correntes","colares","pulseiras","aneis","relogios","bolsas","meias","outros"]}};
+const groupOf = c => Object.keys(GROUPS).find(g=>GROUPS[g].cats.includes(c)) || "acessorios";
+const coverOf = p => p.cover || p.images?.[0] || "";
+const galleryOf = p => [...new Set([p.cover, ...(p.images||[])].filter(Boolean))];
+const STATUS = {aguardando_pagamento:"Aguardando pagamento",pago:"A comprar",comprado:"Comprado · a caminho de vocês",em_casa:"Chegou · embalar e enviar",enviado:"Enviado ao cliente",entregue:"Entregue",cancelado:"Cancelado"};
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const brl = c => (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch{ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch{} } };
+const catLabel = c => CATS[c] || (c ? c[0].toUpperCase()+c.slice(1) : "Outros");
+
+let sb = null, DEMO = false;
+let products = [], settings = { delivery_text:"10 a 20 dias úteis", support_email:"", support_whatsapp:"", promo_active:true, promo_text:"Black Friday · até 40% OFF" };
+let bag = store.get("mantoo_bag", []);
+let filter = "tudo", group = "tudo", weekly = [];
+const promoOn = () => settings.promo_active !== false;
+
+function toast(msg, err){ const t=$("#toast"); t.textContent=msg; t.classList.toggle("err",!!err); t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),3200); }
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============ dados ============ */
+async function boot(){
+  try{
+    if(!window.supabase) throw new Error("sem supabase");
+    sb = window.supabase.createClient(SB_URL, SB_KEY);
+    const q = sb.from("products").select("id,slug,name,category,description,price_cents,compare_at_cents,images,cover,sizes,colors,featured,sort").eq("active",true).order("sort");
+    const { data, error } = await Promise.race([q, new Promise((_,rej)=>setTimeout(()=>rej(new Error("tempo")),7000))]);
+    if(error) throw error;
+    products = data;
+    const s = await sb.from("settings").select("*").eq("id",1).maybeSingle();
+    if(s.data) settings = {...settings, ...s.data};
+    const w = await sb.rpc("weekly_top",{p_limit:8});
+    weekly = (w.data||[]).map(r=>({...products.find(p=>p.id===r.product_id), sold:r.sold})).filter(p=>p.id);
+  }catch(e){
+    // Sem acesso ao banco (ex.: prévia isolada) → dados de exemplo
+    try{
+      const r = await fetch("demo.json"); if(!r.ok) throw 0;
+      products = await r.json(); DEMO = true; $("#demoBar").hidden = false;
+    }catch{ products = []; }
+  }
+  renderChrome(); renderChips(); renderGrid(); renderWeekly(); renderHero(); updateBagCount(); route();
+}
+
+/* ============ vitrine ============ */
+function renderChrome(){
+  const pb = $("#promoBalloon"); if(pb){ pb.hidden = !promoOn(); $("#promoText").textContent = settings.promo_text || "Black Friday"; }
+  const items = [...(promoOn()?["<b>"+esc(settings.promo_text||"Black Friday")+"</b>"]:[]),"<b>Frete grátis</b> para todo o Brasil","Entrega em "+esc(settings.delivery_text),"Pagamento seguro via <b>Stripe</b>","Status do pedido por <b>e-mail e WhatsApp</b>","Peças selecionadas a dedo"];
+  const one = "<span>"+items.map(i=>"<span>"+i+"</span>").join("<span>✦</span>")+"<span>✦</span></span>";
+  $("#tickerTrack").innerHTML = one+one;
+  $$(".js-delivery").forEach(e=>e.textContent=settings.delivery_text);
+  const c = [];
+  if(settings.support_whatsapp) c.push("WhatsApp "+esc(settings.support_whatsapp));
+  if(settings.support_email) c.push(esc(settings.support_email));
+  $("#footContact").innerHTML = c.join("<br>");
+  if(c.length) $("#supportLine").innerHTML = "Fale com a gente: "+c.join(" · ")+".";
+  $("#dropCount").textContent = products.length;
+  const has = g => products.some(p=>groupOf(p.category)===g);
+  $("#nav").innerHTML = (weekly.length?`<a href="#destaques" data-scroll="destaques">Destaques</a>`:"") + Object.keys(GROUPS).filter(has).map(g=>`<a href="#colecao" data-group="${g}">${GROUPS[g].label}</a>`).join("") + `<a href="#colecao" data-group="todos">Todos os produtos</a>`;
+}
+function renderChips(){
+  const counts = {}; products.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+  const gcount = g => products.filter(p=>groupOf(p.category)===g).length;
+  const groups = Object.keys(GROUPS).filter(g=>gcount(g));
+  const sub = (group==="tudo"||group==="todos") ? [] : GROUPS[group].cats.filter(c=>counts[c]).concat(group==="acessorios"?Object.keys(counts).filter(c=>!CATS[c]):[]);
+  $("#chips").innerHTML = `<div class="seg" role="group" aria-label="Departamentos">${[["tudo","Vitrine",null],["todos","Todos os produtos",products.length]].concat(groups.map(g=>[g,GROUPS[g].label,gcount(g)])).map(([k,l,n])=>`<button data-g="${k}" aria-pressed="${group===k}">${l}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>`
+    + (sub.length>1?`<div class="subchips">${[["tudo","Todos"]].concat(sub.map(c=>[c,catLabel(c)])).map(([c,l])=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${filter===c}">${esc(l)}${c!=="tudo"?`<span class="n">${counts[c]}</span>`:""}</button>`).join("")}</div>`:"");
+}
+function setGroup(g){ group=g; filter="tudo"; renderChips(); renderGrid(); }
+function off(p){ return promoOn() && p.compare_at_cents>p.price_cents ? Math.round((1-p.price_cents/p.compare_at_cents)*100) : 0; }
+function cardHTML(p){
+  const a = coverOf(p), b = p.cover ? (p.images?.[0]||"") : (p.images?.[1]||"");
+  return `<article class="card" data-slug="${esc(p.slug)}" tabindex="0" aria-label="${esc(p.name)}">
+    <div class="ph">${off(p)?`<span class="tag mono">-${off(p)}%</span>`:""}
+      <img class="a" src="${esc(a)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">
+      ${b?`<img class="b" src="${esc(b)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}
+      <button class="quick" data-quick="${esc(p.slug)}">${p.sizes?.length?"Escolher tamanho":"Adicionar à sacola"}</button></div>
+    <div><div class="meta"><h3>${esc(p.name)}</h3><div class="price"><b class="tnum">${brl(p.price_cents)}</b></div></div>
+    <div class="meta"><span class="mono cat">${esc(catLabel(p.category))}</span>${off(p)?`<s class="tnum">${brl(p.compare_at_cents)}</s>`:""}</div></div>
+  </article>`;
+}
+function renderGrid(){
+  const q = ($("#q").value||"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"");
+  const list = products.filter(p => (group==="tudo"||group==="todos"||groupOf(p.category)===group) && (filter==="tudo"||p.category===filter) && (!q || (p.name+" "+catLabel(p.category)).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").includes(q)));
+  $("#gridCount").textContent = list.length+(list.length===1?" peça":" peças");
+  const grid = $("#grid");
+  if(group==="tudo" && !q && list.length){
+    // vitrine em linhas: uma por categoria, arrastando para o lado
+    const order = Object.keys(GROUPS).flatMap(g=>GROUPS[g].cats); const cats = [...new Set(list.map(p=>p.category))].sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));
+    grid.classList.add("is-rows");
+    grid.innerHTML = cats.map(c=>{ const ps=list.filter(p=>p.category===c); return `<section class="vrow" aria-label="${esc(catLabel(c))}">
+      <div class="rowh"><h3>${esc(catLabel(c))} <span class="mono muted" style="font-size:11px;letter-spacing:.2em">${ps.length}</span></h3>
+        <div class="racts"><button class="see" data-seecat="${esc(c)}">Ver todos →</button>${ps.length>2?`<button class="rarr" data-rail="-1" aria-label="Voltar">←</button><button class="rarr" data-rail="1" aria-label="Avançar">→</button>`:""}</div></div>
+      <div class="rail">${ps.map(cardHTML).join("")}</div></section>`; }).join("");
+    railsInit();
+    if(!reduced && window.gsap) gsap.from("#grid .vrow",{y:24,opacity:0,duration:.7,stagger:.06,ease:"power3.out",clearProps:"all"});
+    return;
+  }
+  grid.classList.remove("is-rows");
+  $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">${products.length?"Nenhuma peça encontrada com esse filtro.":"Nenhum produto cadastrado ainda."}</div>`;
+  if(!reduced && window.gsap) gsap.from("#grid .card",{y:24,opacity:0,duration:.7,stagger:.04,ease:"power3.out",clearProps:"all"});
+}
+function railsInit(){
+  $$("#grid .rail").forEach(r=>{
+    let down=false, sx=0, sl=0, moved=false;
+    r.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; down=true; moved=false; sx=e.clientX; sl=r.scrollLeft; });
+    r.addEventListener("pointermove",e=>{ if(!down) return; const dx=e.clientX-sx; if(Math.abs(dx)>4){ moved=true; r.classList.add("drag"); } r.scrollLeft=sl-dx; });
+    const up=()=>{ if(!down) return; down=false; r.classList.remove("drag"); };
+    r.addEventListener("pointerup",up); r.addEventListener("pointerleave",up);
+    r.addEventListener("click",e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+  });
+}
+const HERO_SLUG = "moletom-knit-vintage-preto";
+let heroDone = false;
+function renderHero(){
+  const p = products.find(x=>x.slug===HERO_SLUG);
+  const el = $("#heroPiece"); if(!el) return;
+  if(p){ $("#heroName").textContent = p.name; $("#heroPrice").textContent = brl(p.price_cents); el.href = "#p-"+p.slug; }
+  else el.removeAttribute("href");
+  if(heroDone || !window.gsap) return; heroDone = true;
+  const fl = $("#heroFloat"), sh = $("#heroShadow"), tl = $("#heroTilt");
+  if(reduced) return;
+  // entrada: o disco abre, o moletom desce girando e assenta
+  gsap.timeline({defaults:{ease:"expo.out"}})
+    .from("#heroPiece .disc",{scale:.4,opacity:0,duration:1.4})
+    .from("#heroPiece .ring",{opacity:0,rotate:-90,duration:1.6},"<.1")
+    .from(fl,{yPercent:-40,rotate:-14,scale:.8,opacity:0,filter:"blur(12px)",duration:1.5},"<.15")
+    .from(sh,{scaleX:.2,opacity:0,duration:1.2},"<.3")
+    .from("#heroPiece .label, #heroPiece .spec",{y:16,opacity:0,duration:.9,stagger:.08},"<.4")
+    .fromTo("#heroSheen",{backgroundPositionX:"120%"},{backgroundPositionX:"-120%",duration:1.6,ease:"power2.inOut"},"<");
+  // flutuação contínua, com a sombra respirando junto
+  gsap.to(fl,{y:-14,rotate:1.5,duration:3.2,yoyo:true,repeat:-1,ease:"sine.inOut",delay:1.6});
+  gsap.to(sh,{scaleX:.82,opacity:.6,duration:3.2,yoyo:true,repeat:-1,ease:"sine.inOut",delay:1.6});
+  // inclinação 3D seguindo o mouse
+  const rx = gsap.quickTo(tl,"rotationX",{duration:.8,ease:"power3"}), ry = gsap.quickTo(tl,"rotationY",{duration:.8,ease:"power3"});
+  const px = gsap.quickTo(fl,"x",{duration:1,ease:"power3"});
+  el.addEventListener("pointermove", e => { const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; rx(-y*12); ry(x*16); px(x*18); });
+  el.addEventListener("pointerleave", () => { rx(0); ry(0); px(0); });
+  el.addEventListener("pointerenter", () => gsap.fromTo("#heroSheen",{backgroundPositionX:"120%"},{backgroundPositionX:"-120%",duration:1.1,ease:"power2.out"}));
+  // rolagem (reversível): a peça cresce e gira um pouco enquanto o topo sai da tela
+  if(window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("#heroTilt",{scale:1.08,rotate:-4,yPercent:8,ease:"none",scrollTrigger:{trigger:"#inicio",start:"top top",end:"bottom top",scrub:.6}});
+    gsap.to("#heroPiece .ring svg",{scale:1.12,ease:"none",scrollTrigger:{trigger:"#inicio",start:"top top",end:"bottom top",scrub:.6}});
+  }
+}
+function renderWeekly(){
+  const sec = $("#destaques"); if(!sec) return;
+  sec.hidden = !weekly.length; if(!weekly.length) return;
+  $("#weeklyRow").innerHTML = weekly.map((p,i)=>cardHTML(p).replace('<div class="ph">',`<div class="ph"><span class="rank mono">#${i+1} da semana</span>`)).join("");
+}
+function wordmarkIntro(){
+  const w = $("#wordmark"); if(!w || w.dataset.done) return; w.dataset.done=1;
+  w.innerHTML = [...w.textContent].map(c=>`<span class="ch" aria-hidden="true">${c}</span>`).join("");
+  if(!reduced && window.gsap) gsap.from("#wordmark .ch",{yPercent:110,opacity:0,duration:1.1,stagger:.06,ease:"expo.out"});
+}
+
+/* ============ produto ============ */
+let cur = null, curImg = 0, curSize = null;
+function renderPDP(slug){
+  cur = products.find(p=>p.slug===slug);
+  if(!cur){ $("#pdp").innerHTML = `<div class="empty" style="grid-column:1/-1">Essa peça não está mais disponível.</div>`; return; }
+  curImg = 0; curSize = cur.sizes?.length===1 ? cur.sizes[0] : null;
+  const p = cur;
+  $("#pdp").innerHTML = `
+    <div class="gallery">
+      <div class="thumbs">${galleryOf(p).map((u,i)=>`<button data-img="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer"></button>`).join("")}</div>
+      <div class="stage"><img id="stageImg" src="${esc(galleryOf(p)[0]||"")}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></div>
+    </div>
+    <div class="info">
+      <div class="mono muted">${esc(catLabel(p.category))}${p.colors?.[0]?" · "+esc(p.colors[0]):""}</div>
+      <h1>${esc(p.name)}</h1>
+      <div class="price"><b class="tnum">${brl(p.price_cents)}</b>${off(p)?`<s class="tnum">${brl(p.compare_at_cents)}</s><span class="off mono">-${off(p)}%</span>`:""}</div>
+      ${p.sizes?.length?`<div><div class="opt-label mono"><span>${p.sizes.some(s=>/cm$/.test(s))?"Comprimento":"Tamanho"}</span><span id="sizePicked">${curSize?esc(curSize):"Escolha"}</span></div>
+        <div class="sizes" id="sizes" style="margin-top:10px">${p.sizes.map(s=>`<button data-size="${esc(s)}" aria-pressed="${s===curSize}">${esc(s)}</button>`).join("")}</div></div>`:""}
+      <button class="btn" id="addBtn"><span>Adicionar à sacola</span><span class="arr">→</span></button>
+      <p style="margin:0;color:var(--ash)">${esc(p.description||"")}</p>
+      <div class="perks">
+        <div><b>Frete grátis</b> para todo o Brasil</div>
+        <div><b>Entrega</b> em ${esc(settings.delivery_text)}</div>
+        <div><b>Status por e-mail e WhatsApp</b> do pagamento até a entrega</div>
+        <div><b>7 dias</b> para desistir da compra depois de receber</div>
+      </div>
+    </div>`;
+  if(!reduced && window.gsap) gsap.from("#pdp .info > *",{y:18,opacity:0,duration:.6,stagger:.05,ease:"power3.out",clearProps:"all"});
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-img]");
+  if(t && cur){ curImg=+t.dataset.img; $("#stageImg").src=galleryOf(cur)[curImg]; $$(".thumbs button").forEach(b=>b.setAttribute("aria-current", b===t)); }
+  const s = e.target.closest("[data-size]");
+  if(s){ curSize=s.dataset.size; $$("#sizes button").forEach(b=>b.setAttribute("aria-pressed", b===s)); $("#sizePicked").textContent=curSize; }
+  if(e.target.closest("#addBtn")){
+    if(cur.sizes?.length && !curSize){ const z=$("#sizes"); z.classList.remove("shake"); void z.offsetWidth; z.classList.add("shake"); toast("Escolha o tamanho antes de adicionar."); return; }
+    addToBag(cur, curSize); openBag();
+  }
+});
+
+/* ============ sacola ============ */
+function keyOf(i){ return i.product_id+"|"+(i.size||""); }
+function addToBag(p, size){
+  const k = p.id+"|"+(size||"");
+  const ex = bag.find(i=>keyOf(i)===k);
+  if(ex) ex.qty = Math.min(10, ex.qty+1); else bag.push({product_id:p.id, size:size||null, color:p.colors?.[0]||null, qty:1});
+  saveBag(); const c=$("#bagCount"); c.classList.add("bump"); setTimeout(()=>c.classList.remove("bump"),350);
+}
+function saveBag(){ bag = bag.filter(i=>products.some(p=>p.id===i.product_id)); store.set("mantoo_bag", bag); updateBagCount(); renderBag(); if($("#v-checkout").classList.contains("on")) renderSummary(); }
+function updateBagCount(){ $("#bagCount").textContent = bag.reduce((a,i)=>a+i.qty,0); }
+function bagTotal(){ return bag.reduce((a,i)=>{ const p=products.find(x=>x.id===i.product_id); return a+(p?p.price_cents*i.qty:0) },0); }
+function lineHTML(i, idx, editable=true){
+  const p = products.find(x=>x.id===i.product_id); if(!p) return "";
+  return `<div class="line"><img src="${esc(coverOf(p))}" alt="" referrerpolicy="no-referrer"><div><h4>${esc(p.name)}</h4><div class="muted">${[i.size&&("Tam. "+i.size), i.color].filter(Boolean).map(esc).join(" · ")}${editable?"":` · ${i.qty} un.`}</div>
+    ${editable?`<div><span class="qty"><button data-q="-1" data-i="${idx}" aria-label="Diminuir">−</button><span class="tnum">${i.qty}</span><button data-q="1" data-i="${idx}" aria-label="Aumentar">+</button></span><button class="rm" data-rm="${idx}">Remover</button></div>`:""}</div>
+    <b class="tnum" style="font-weight:500;font-size:13.5px">${brl(p.price_cents*i.qty)}</b></div>`;
+}
+function renderBag(){
+  $("#bagList").innerHTML = bag.length ? bag.map((i,k)=>lineHTML(i,k)).join("") : `<div class="empty" style="margin-top:20px">Sua sacola está vazia.</div>`;
+  $("#bagFoot").innerHTML = bag.length ? `<div class="row"><span class="muted">Frete</span><span class="ship-ok">Grátis</span></div>
+    <div class="row" style="font-size:17px"><span>Total</span><b class="tnum">${brl(bagTotal())}</b></div>
+    <a class="btn" href="#checkout" id="toCheckout"><span>Finalizar compra</span><span class="arr">→</span></a>` : `<button class="btn ghost" data-home><span>Ver o drop</span></button>`;
+}
+function openBag(){ renderBag(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); }
+function closeBag(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
+$("#openBag").onclick = openBag; $("#closeBag").onclick = closeBag; $("#scrim").onclick = closeBag;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeBag(); });
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"); if(q){ const i=bag[+q.dataset.i]; i.qty=Math.max(1,Math.min(10,i.qty+ +q.dataset.q)); saveBag(); }
+  const r = e.target.closest("[data-rm]"); if(r){ bag.splice(+r.dataset.rm,1); saveBag(); }
+  if(e.target.closest("#toCheckout")) closeBag();
+});
+
+/* ============ checkout ============ */
+function renderSummary(){
+  $("#coSummary").innerHTML = `<h3>Seu pedido</h3><div>${bag.map((i,k)=>lineHTML(i,k,false)).join("")||'<p class="muted">Sacola vazia.</p>'}</div>
+    <div class="row"><span class="muted">Subtotal</span><span class="tnum">${brl(bagTotal())}</span></div>
+    <div class="row"><span class="muted">Frete</span><span class="ship-ok">Grátis</span></div>
+    <div class="row" style="font-size:18px"><span>Total</span><b class="tnum">${brl(bagTotal())}</b></div>
+    <button class="btn" id="payBtn" ${bag.length?"":"disabled"}><span>Ir para o pagamento</span><span class="arr">→</span></button>
+    <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento processado pelo Stripe. Não guardamos dados de cartão.</div>`;
+}
+const mask = {
+  "c-phone": v => { v=v.replace(/\D/g,"").slice(0,11); return v.length>10?`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`:v.length>6?`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v; },
+  "c-cpf": v => { v=v.replace(/\D/g,"").slice(0,11); return v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2"); },
+  "c-cep": v => { v=v.replace(/\D/g,"").slice(0,8); return v.length>5?v.slice(0,5)+"-"+v.slice(5):v; },
+  "c-state": v => v.replace(/[^a-z]/gi,"").toUpperCase().slice(0,2),
+};
+$("#coForm").addEventListener("input", e => { const m = mask[e.target.id]; if(m) e.target.value = m(e.target.value); e.target.removeAttribute("aria-invalid"); store.set("mantoo_ck", Object.fromEntries(new FormData($("#coForm")))); });
+$("#c-cep").addEventListener("input", async e => {
+  const d = e.target.value.replace(/\D/g,""); if(d.length!==8) return;
+  try{ const r = await fetch(`https://viacep.com.br/ws/${d}/json/`); const j = await r.json(); if(j.erro) return;
+    $("#c-street").value=j.logradouro||$("#c-street").value; $("#c-district").value=j.bairro||$("#c-district").value; $("#c-city").value=j.localidade||""; $("#c-state").value=j.uf||""; $("#c-number").focus(); }catch{}
+});
+function validCPF(c){ c=c.replace(/\D/g,""); if(c.length!==11||/^(\d)\1+$/.test(c)) return false; for(let t=9;t<11;t++){ let s=0; for(let i=0;i<t;i++) s+=+c[i]*(t+1-i); if(((s*10)%11)%10 !== +c[t]) return false; } return true; }
+document.addEventListener("click", async e => {
+  if(!e.target.closest("#payBtn")) return;
+  const f = $("#coForm"), err = $("#coErr"); err.textContent = "";
+  const data = Object.fromEntries(new FormData(f));
+  let bad = null;
+  for(const el of $$("input[required]", f)) if(!el.value.trim()){ el.setAttribute("aria-invalid","true"); bad = bad||el; }
+  if(!bad && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){ bad=$("#c-email"); bad.setAttribute("aria-invalid","true"); err.textContent="Confira o e-mail: é por ele que mandamos o status do pedido."; }
+  if(!bad && data.phone.replace(/\D/g,"").length<10){ bad=$("#c-phone"); bad.setAttribute("aria-invalid","true"); err.textContent="Coloque o WhatsApp com DDD."; }
+  if(!bad && !validCPF(data.cpf)){ bad=$("#c-cpf"); bad.setAttribute("aria-invalid","true"); err.textContent="Esse CPF não é válido. Confira os números."; }
+  if(bad){ if(!err.textContent) err.textContent="Preencha os campos marcados."; bad.focus(); return; }
+  const btn = $("#payBtn"); btn.disabled = true; btn.querySelector("span").textContent = "Abrindo pagamento…";
+  if(DEMO){ setTimeout(()=>{ btn.disabled=false; btn.querySelector("span").textContent="Ir para o pagamento"; toast("Na prévia o Stripe não abre. Na loja publicada este botão leva ao pagamento."); }, 600); return; }
+  try{
+    const r = await fetch(FN+"?r=checkout",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({customer:data,items:bag,return_url:location.origin+location.pathname})});
+    const j = await r.json();
+    if(j.url){ location.href = j.url; return; }
+    const msg = {PAGAMENTO_NAO_CONFIGURADO:"O pagamento ainda não foi ativado pela loja. Tente novamente mais tarde.",PRODUTO_INDISPONIVEL:"Uma peça da sacola saiu do ar. Remova e tente de novo.",TAMANHO_INVALIDO:"Escolha um tamanho válido para "+(j.product||"a peça")+".",STRIPE:"O Stripe recusou: "+(j.message||"tente de novo.")}[j.error] || "Não foi possível abrir o pagamento. Tente de novo em instantes.";
+    err.textContent = msg;
+  }catch{ err.textContent = "Sem conexão. Confira a internet e tente de novo."; }
+  btn.disabled = false; btn.querySelector("span").textContent = "Ir para o pagamento";
+});
+
+async function renderDone(sessionId){
+  const box = $("#doneBox");
+  box.innerHTML = `<div class="seal"><span class="mono">…</span></div><h1>Confirmando pagamento</h1><p>Só um instante.</p>`;
+  let j = null;
+  for(let t=0; t<4; t++){
+    try{ const r = await fetch(FN+"?r=order-confirm",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({session_id:sessionId})}); j = await r.json(); if(j.paid) break; }catch{}
+    await new Promise(r=>setTimeout(r,2000));
+  }
+  if(j && j.number){
+    bag = []; saveBag();
+    box.innerHTML = `<div class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></div>
+      <div class="mono muted" style="margin-top:18px">Pedido #${j.number}</div>
+      <h1>${j.paid?"Recebemos seu pedido":"Pedido registrado"}, ${esc(j.first_name)}!</h1>
+      <p>${j.paid?`Mandamos a confirmação para ${esc(j.email)}. Em breve você recebe o status do pedido por e-mail e WhatsApp.`:"Assim que o pagamento for confirmado você recebe um e-mail. Pagamentos por boleto podem levar até 2 dias úteis."}</p>
+      <button class="btn" data-home><span>Voltar para a loja</span></button>`;
+  } else {
+    box.innerHTML = `<h1>Não achamos esse pedido</h1><p>Se o pagamento foi feito, a confirmação chega no seu e-mail em alguns minutos.</p><button class="btn" data-home><span>Voltar para a loja</span></button>`;
+  }
+}
+
+/* ============ navegação ============ */
+function go(h){ if(location.hash===h) route(); else location.hash = h; }
+function show(id){ $$("#store .view").forEach(v=>v.classList.toggle("on", v.id===id)); }
+function route(){
+  const h = location.hash;
+  const params = new URLSearchParams(location.search);
+  const isAdmin = h === "#admin";
+  if(DEMO){ $("#demoAdm").hidden = isAdmin; $("#demoStore").hidden = !isAdmin; }
+  $("#store").hidden = isAdmin; $("#admin").hidden = !isAdmin;
+  if(isAdmin){ document.title = "Painel · Mantoo Shop"; adminBoot(); return; }
+  document.title = "Mantoo Shop";
+  if(params.get("pedido")){ show("v-done"); renderDone(params.get("pedido")); history.replaceState(null,"",location.pathname); return; }
+  if(params.get("checkout")==="cancelado"){ history.replaceState(null,"",location.pathname+"#checkout"); toast("Pagamento cancelado. Sua sacola continua salva."); }
+  if(h.startsWith("#p-")){ show("v-product"); renderPDP(decodeURIComponent(h.slice(3))); scrollTo(0,0); return; }
+  if(location.hash==="#checkout"){ show("v-checkout"); const ck=store.get("mantoo_ck",{}); for(const [k,v] of Object.entries(ck)){ const el=$(`#coForm [name="${k}"]`); if(el && !el.value) el.value=v; } renderSummary(); scrollTo(0,0); return; }
+  show("v-home"); wordmarkIntro();
+  if(["#colecao","#como","#trocas","#destaques"].includes(h)) setTimeout(()=>$(h)?.scrollIntoView({behavior:reduced?"auto":"smooth"}),30);
+}
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const home = e.target.closest("[data-home]"); if(home){ e.preventDefault(); closeBag(); if(location.hash) location.hash=""; else route(); scrollTo(0,0); return; }
+  const gr = e.target.closest("[data-group]"); if(gr){ e.preventDefault(); setGroup(gr.dataset.group); if(!$("#v-home").classList.contains("on")) location.hash="#colecao"; else $("#colecao").scrollIntoView({behavior:reduced?"auto":"smooth"}); return; }
+  const f = e.target.closest("[data-filter]"); if(f){ e.preventDefault(); filter=f.dataset.filter; renderChips(); renderGrid(); if(location.hash!==""&&location.hash!=="#colecao") location.hash="#colecao"; else $("#colecao").scrollIntoView({behavior:reduced?"auto":"smooth"}); return; }
+  const sc = e.target.closest("[data-scroll]"); if(sc){ e.preventDefault(); const id=sc.dataset.scroll; if(!$("#v-home").classList.contains("on")){ location.hash="#"+id; } else $("#"+id).scrollIntoView({behavior:reduced?"auto":"smooth"}); return; }
+  const qk = e.target.closest("[data-quick]"); if(qk){ e.stopPropagation(); const p=products.find(x=>x.slug===qk.dataset.quick); if(!p.sizes?.length || p.sizes.length===1){ addToBag(p,p.sizes?.[0]); openBag(); } else go("#p-"+p.slug); return; }
+  const g = e.target.closest("[data-g]"); if(g){ setGroup(g.dataset.g); return; }
+  const seeC = e.target.closest("[data-seecat]"); if(seeC){ const c=seeC.dataset.seecat; group=groupOf(c)||"todos"; filter=(GROUPS[group]?.cats||[]).includes(c)?c:"tudo"; if(!GROUPS[group]) group="todos"; renderChips(); renderGrid(); $("#colecao").scrollIntoView({behavior:reduced?"auto":"smooth"}); return; }
+  const ra = e.target.closest("[data-rail]"); if(ra){ const r=ra.closest(".vrow").querySelector(".rail"); r.scrollBy({left:(+ra.dataset.rail)*r.clientWidth*.9,behavior:reduced?"auto":"smooth"}); return; }
+  const c = e.target.closest(".chip[data-c]"); if(c){ filter=c.dataset.c; renderChips(); renderGrid(); return; }
+  const card = e.target.closest(".card"); if(card) go("#p-"+card.dataset.slug);
+});
+document.addEventListener("keydown", e => { if(e.key==="Enter" && e.target.classList?.contains("card")) go("#p-"+e.target.dataset.slug); });
+$("#q").addEventListener("input", renderGrid);
+addEventListener("scroll", () => $("#topbar").classList.toggle("scrolled", scrollY>10), {passive:true});
+
+/* =================================================================
+   PAINEL ADMINISTRATIVO  (#admin)
+   ================================================================= */
+let A = { user:null, tab:"pedidos", orders:[], prods:[], sources:{}, sel:null, ofilter:"pago", cfg:null, edit:null };
+const admBody = () => $("#admBody");
+
+async function adminBoot(){
+  if(DEMO){ A.user = {email:"enrico13garcia@gmail.com"}; demoAdminData(); return adminShell(); }
+  if(!sb){ admBody().innerHTML = `<div class="login"><h1>Painel</h1><p class="muted">Não foi possível conectar ao banco. Confira a internet.</p></div>`; return; }
+  const { data } = await sb.auth.getSession();
+  if(data.session){ A.user = data.session.user; const ok = await sb.rpc("is_admin"); if(ok.data) return adminShell(); await sb.auth.signOut(); toast("Esse e-mail não está na lista de administradores.", true); }
+  loginView();
+}
+function loginView(mode="entrar"){
+  $("#logout").hidden = true; $("#admWho").textContent = "";
+  admBody().innerHTML = `<form class="login" id="loginForm">
+    <div class="mono muted">Mantoo Shop · acesso restrito</div>
+    <h1>${mode==="criar"?"Criar acesso":mode==="esqueci"?"Nova senha":"Entrar"}</h1>
+    <div class="f"><label for="l-email">E-mail de administrador</label><input id="l-email" type="email" autocomplete="email" required></div>
+    ${mode!=="esqueci"?`<div class="f"><label for="l-pass">Senha</label><input id="l-pass" type="password" autocomplete="${mode==="criar"?"new-password":"current-password"}" minlength="8" required>${mode==="criar"?'<span class="hint">Mínimo de 8 caracteres.</span>':""}</div>`:""}
+    <p class="form-err" id="lErr"></p>
+    <button class="btn" type="submit"><span>${mode==="criar"?"Criar acesso":mode==="esqueci"?"Enviar link":"Entrar"}</span></button>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">${mode!=="entrar"?'<button type="button" class="linkbtn" data-lm="entrar">Já tenho acesso</button>':'<button type="button" class="linkbtn" data-lm="criar">Primeiro acesso</button><button type="button" class="linkbtn" data-lm="esqueci">Esqueci a senha</button>'}</div>
+  </form>`;
+  $$("[data-lm]").forEach(b=>b.onclick=()=>loginView(b.dataset.lm));
+  $("#loginForm").onsubmit = async e => {
+    e.preventDefault(); const email=$("#l-email").value.trim(), pass=$("#l-pass")?.value, err=$("#lErr"); err.textContent="";
+    const redirect = location.origin+location.pathname+"#admin";
+    if(mode==="criar"){ const {error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:redirect}}); err.textContent = error?traduz(error.message):""; if(!error){ err.style.color="var(--ok)"; err.textContent="Enviamos um link de confirmação para "+email+". Confirme e depois entre aqui."; } return; }
+    if(mode==="esqueci"){ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect}); err.style.color=error?"":"var(--ok)"; err.textContent = error?traduz(error.message):"Se esse e-mail tiver acesso, o link chega em instantes."; return; }
+    const {data,error} = await sb.auth.signInWithPassword({email,password:pass});
+    if(error){ err.textContent = traduz(error.message); return; }
+    A.user = data.user; const ok = await sb.rpc("is_admin");
+    if(!ok.data){ await sb.auth.signOut(); err.textContent="Esse e-mail não está na lista de administradores."; return; }
+    adminShell();
+  };
+}
+function traduz(m){ return /Invalid login/i.test(m)?"E-mail ou senha incorretos.":/Email not confirmed/i.test(m)?"Confirme o e-mail pelo link que enviamos antes de entrar.":/already registered/i.test(m)?"Esse e-mail já tem acesso. Use “Já tenho acesso”.":/Password should/i.test(m)?"A senha precisa ter pelo menos 8 caracteres.":m; }
+if(window.supabase){ /* recuperação de senha: o link volta com type=recovery */
+  setTimeout(()=>{ sb?.auth.onAuthStateChange((ev)=>{ if(ev==="PASSWORD_RECOVERY"){ location.hash="#admin"; setTimeout(()=>{ admBody().innerHTML=`<form class="login" id="npForm"><h1>Nova senha</h1><div class="f"><label for="np">Nova senha</label><input id="np" type="password" minlength="8" required></div><button class="btn"><span>Salvar senha</span></button></form>`; $("#npForm").onsubmit=async e=>{ e.preventDefault(); const {error}=await sb.auth.updateUser({password:$("#np").value}); if(error) toast(traduz(error.message),true); else { toast("Senha alterada."); adminBoot(); } }; },100); } }); }, 0);
+}
+
+async function loadWaStatus(){
+  if(DEMO){ A.waAuto = false; return; }
+  try{ const c = await sb.rpc("config_status"); const m = Object.fromEntries((c.data||[]).map(x=>[x.key,x.is_set])); A.waAuto = !!(m.zapi_instance && m.zapi_token); }catch{ A.waAuto = false; }
+}
+async function setPromo(on){
+  settings.promo_active = on;
+  if(!DEMO){ const {error} = await sb.from("settings").update({promo_active:on}).eq("id",1); if(error){ toast(error.message,true); settings.promo_active=!on; return false; } }
+  renderChrome(); renderGrid(); renderWeekly();
+  toast(on ? "Balão de promoção ligado: preços riscados aparecem na loja." : "Balão desligado: a loja mostra só o preço atual." + (DEMO?" (prévia)":""));
+  return true;
+}
+async function adminShell(){
+  await loadWaStatus();
+  $("#logout").hidden = false; $("#admWho").textContent = A.user.email;
+  $("#logout").onclick = async () => { if(!DEMO) await sb.auth.signOut(); A.user=null; loginView(); };
+  admBody().innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="pedidos" aria-selected="${A.tab==="pedidos"}">Pedidos<span class="badge" id="tbBadge" hidden></span></button>
+        <button role="tab" data-tab="produtos" aria-selected="${A.tab==="produtos"}">Produtos</button>
+        <button role="tab" data-tab="config" aria-selected="${A.tab==="config"}">Configurações</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="switch promo-sw" title="Mostra o balão no topo da loja e os preços riscados"><input type="checkbox" id="promoQuick" ${promoOn()?"checked":""}> Balão “${esc(settings.promo_text||"Black Friday")}”</label><a class="mini" href="#" data-home>Ver loja ↗</a></div>
+    </div><div id="tabBody"></div>`;
+  $("#promoQuick").onchange = async e => { if(!(await setPromo(e.target.checked))) e.target.checked = !e.target.checked; };
+  $$("[data-tab]").forEach(b=>b.onclick=()=>{ A.tab=b.dataset.tab; A.edit=null; $$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b)); loadTab(); });
+  loadTab();
+}
+async function loadTab(){
+  const body = $("#tabBody");
+  if(!DEMO){
+    body.innerHTML = `<p class="muted" style="padding:30px 0">Carregando…</p>`;
+    if(A.tab==="pedidos"){ const [{data,error},rv]=await Promise.all([sb.from("orders").select("*").order("created_at",{ascending:false}).limit(300),sb.from("store_private").select("*").eq("id",1).maybeSingle()]); if(error){ body.innerHTML=`<p class="form-err">${esc(error.message)}</p>`; return; } A.orders=data; A.recv=rv.data||{}; }
+    if(A.tab==="produtos"){ const [p,s]=await Promise.all([sb.from("products").select("*").order("sort"),sb.from("product_sources").select("*")]); A.prods=p.data||[]; A.sources=Object.fromEntries((s.data||[]).map(x=>[x.product_id,x])); }
+    if(A.tab==="config"){ const [c,s,a,rv]=await Promise.all([sb.rpc("config_status"),sb.from("settings").select("*").eq("id",1).maybeSingle(),sb.from("admins").select("email"),sb.from("store_private").select("*").eq("id",1).maybeSingle()]); A.cfg={status:c.data||[],settings:s.data||settings,admins:(a.data||[]).map(x=>x.email)}; A.recv=rv.data||{}; }
+  }
+  if(A.tab==="pedidos") ordersView(); else if(A.tab==="produtos") (A.edit?productForm(A.edit):productsView()); else configView();
+}
+async function callFn(route, body){
+  if(DEMO) return {ok:true, demo:true};
+  const { data } = await sb.auth.getSession();
+  const r = await fetch(FN+"?r="+route,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+data.session?.access_token},body:JSON.stringify(body||{})});
+  return r.json();
+}
+
+/* ---------- pedidos ---------- */
+const OF = [["pago","1 · A comprar"],["comprado","2 · A caminho de vocês"],["em_casa","3 · Embalar e enviar"],["enviado","Enviados"],["entregue","Entregues"],["cancelado","Cancelados"],["aguardando_pagamento","Aguardando pagamento"],["todos","Todos"]];
+function profit(o){ const src = o.items.reduce((a,i)=>a+(i.source_price_cents||0)*i.qty,0); return {src, lucro:o.total_cents-src}; }
+function ordersView(){
+  const paid = A.orders.filter(o=>o.payment_status==="pago" && o.status!=="cancelado");
+  const toBuy = A.orders.filter(o=>o.status==="pago");
+  const month = new Date(); month.setDate(1); month.setHours(0,0,0,0);
+  const pm = paid.filter(o=>new Date(o.paid_at||o.created_at)>=month);
+  const fat = pm.reduce((a,o)=>a+o.total_cents,0), luc = pm.reduce((a,o)=>a+profit(o).lucro,0);
+  const todo = A.orders.filter(o=>o.status==="pago"||o.status==="em_casa").length; const b = $("#tbBadge"); if(b){ b.hidden=!todo; b.textContent=todo; }
+  const list = A.orders.filter(o=>A.ofilter==="todos"||o.status===A.ofilter);
+  if(!A.sel || !list.some(o=>o.id===A.sel)) A.sel = list[0]?.id || null;
+  $("#tabBody").innerHTML = `
+    <div class="kpis">
+      <div class="kpi ${toBuy.length?"hot":""}"><div class="mono muted">1 · A comprar na Shein</div><div class="v tnum">${toBuy.length}</div></div>
+      <div class="kpi"><div class="mono muted">2 · A caminho de vocês</div><div class="v tnum">${A.orders.filter(o=>o.status==="comprado").length}</div></div>
+      <div class="kpi ${A.orders.some(o=>o.status==="em_casa")?"hot":""}"><div class="mono muted">3 · Embalar e enviar</div><div class="v tnum">${A.orders.filter(o=>o.status==="em_casa").length}</div></div>
+      <div class="kpi"><div class="mono muted">Faturamento do mês</div><div class="v tnum">${brl(fat)}</div></div>
+      <div class="kpi"><div class="mono muted">Lucro estimado do mês</div><div class="v tnum" style="color:var(--ok)">${brl(luc)}</div></div>
+    </div>
+    <div class="chips" style="margin-bottom:14px">${OF.map(([k,l])=>{ const n=k==="todos"?A.orders.length:A.orders.filter(o=>o.status===k).length; return `<button class="chip" data-of="${k}" aria-pressed="${A.ofilter===k}">${l}<span class="n">${n}</span></button>`}).join("")}</div>
+    <div class="split">
+      <div class="olist">${list.length?list.map(o=>`<button class="ocard" data-o="${o.id}" aria-current="${o.id===A.sel}">
+          <div class="top"><b class="tnum">#${o.number}</b><span class="pill st-${o.status}">${STATUS[o.status]}</span></div>
+          <div class="top"><span style="font-size:13.5px">${esc(o.customer_name)}</span><span class="tnum">${brl(o.total_cents)}</span></div>
+          <div class="top"><div class="thumbs-row">${o.items.slice(0,5).map(i=>`<img src="${esc(i.image||"")}" alt="" referrerpolicy="no-referrer">`).join("")}</div><span class="mono muted">${new Date(o.paid_at||o.created_at).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"})} · ${esc(o.city)}/${esc(o.state)}</span></div>
+        </button>`).join(""):`<div class="empty">${A.ofilter==="pago"?"Nenhum pedido esperando compra. Quando alguém pagar, ele aparece aqui.":"Nada nesta lista."}</div>`}</div>
+      <div id="odetail">${A.sel?"":`<div class="panel"><p class="muted" style="margin:0">Selecione um pedido.</p></div>`}</div>
+    </div>`;
+  $$("[data-of]").forEach(b=>b.onclick=()=>{ A.ofilter=b.dataset.of; A.sel=null; ordersView(); });
+  $$("[data-o]").forEach(b=>b.onclick=()=>{ A.sel=b.dataset.o; $$("[data-o]").forEach(x=>x.setAttribute("aria-current",x===b)); orderDetail(); if(innerWidth<980) $("#odetail").scrollIntoView({behavior:"smooth"}); });
+  if(A.sel) orderDetail();
+}
+function waLink(o, kind){
+  const first = o.customer_name.split(" ")[0];
+  const track = o.tracking_url || (o.tracking_code ? "https://rastreamento.correios.com.br/app/index.php?objetos="+o.tracking_code : "");
+  const msgs = {
+    pago:`Oi, ${first}! Aqui é da Mantoo Shop. Recebemos seu pedido #${o.number} e o pagamento foi confirmado.\n\nEm breve você vai receber por aqui e por e-mail as atualizações do status do pedido, junto com o código de rastreio. Prazo estimado: ${settings.delivery_text}, com frete grátis.`,
+    comprado:`Oi, ${first}! Seu pedido #${o.number} da Mantoo Shop já está em preparação para envio. Assim que sair, te mando o código de rastreio.`,
+    em_casa:`Oi, ${first}! Seu pedido #${o.number} da Mantoo Shop está sendo embalado e sai para entrega em breve. Assim que postar, te mando o código de rastreio.`,
+    enviado:`Oi, ${first}! Seu pedido #${o.number} da Mantoo Shop foi enviado e saiu para entrega${o.carrier?" pela "+o.carrier:""}.\n\nCódigo de rastreio: ${o.tracking_code||"-"}${track?"\nAcompanhe aqui: "+track:""}`,
+    entregue:`Oi, ${first}! Consta que seu pedido #${o.number} da Mantoo Shop foi entregue. Obrigado pela compra! Qualquer coisa, é só chamar.`,
+    cancelado:`Oi, ${first}. Seu pedido #${o.number} da Mantoo Shop foi cancelado. Se houve cobrança, o estorno volta no mesmo meio de pagamento. Qualquer dúvida, estou por aqui.`,
+    aguardando_pagamento:`Oi, ${first}! Vi que seu pedido #${o.number} na Mantoo Shop ficou aguardando pagamento. Posso te ajudar a finalizar?`,
+  };
+  let ph = o.phone.replace(/\D/g,""); if(ph.length<=11) ph = "55"+ph;
+  return {url:`https://wa.me/${ph}?text=${encodeURIComponent(msgs[kind]||msgs[o.status])}`, text:msgs[kind]||msgs[o.status], phone:ph};
+}
+function flowBar(o){
+  const steps=[["pago","1 · Comprar","na Shein"],["comprado","2 · A caminho","de vocês"],["em_casa","3 · Embalar","e enviar"],["enviado","4 · Enviado","ao cliente"]];
+  const order=["pago","comprado","em_casa","enviado","entregue"]; const cur=order.indexOf(o.status);
+  if(cur<0) return "";
+  return `<div class="flow">${steps.map(([k,a,b],i)=>`<div class="${i<cur?"done":i===cur?"now":""}"><b>${i<cur?"✓ ":""}${a}</b>${b}</div>`).join("")}</div>`;
+}
+function recvText(){ const r=A.recv||{}; if(!r.recv_street) return ""; return `${r.recv_name||""}\n${r.recv_street}, ${r.recv_number||""}${r.recv_complement?" – "+r.recv_complement:""}\n${r.recv_district||""} · ${r.recv_city||""}/${r.recv_state||""}\nCEP ${r.recv_cep||""}${r.recv_cpf?"\nCPF "+r.recv_cpf:""}${r.recv_phone?" · Tel "+r.recv_phone:""}`; }
+function orderDetail(){
+  const o = A.orders.find(x=>x.id===A.sel); if(!o) return;
+  const recvAddr = recvText();
+  const {src, lucro} = profit(o);
+  const addr = `${o.customer_name}\n${o.street}, ${o.address_number}${o.complement?" – "+o.complement:""}\n${o.district} · ${o.city}/${o.state}\nCEP ${o.cep}\nCPF ${o.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,"$1.$2.$3-$4")} · Tel ${o.phone}`;
+  const wa = waLink(o);
+  const logs = (o.email_log||[]).slice().reverse();
+  $("#odetail").innerHTML = `<div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+      <div><div class="mono muted">${new Date(o.created_at).toLocaleString("pt-BR",{dateStyle:"medium",timeStyle:"short"})}${o.payment_status==="pago"?" · pago":" · pagamento "+o.payment_status}</div><h2>Pedido #${o.number}</h2></div>
+      <span class="pill st-${o.status}">${STATUS[o.status]}</span>
+    </div>
+    ${flowBar(o)}
+    <div class="step ${o.status==="pago"?"now":["comprado","em_casa","enviado","entregue"].includes(o.status)?"off":""}"><h3>1 · Comprar na Shein</h3><div style="display:grid;gap:10px">${o.items.map(i=>`<div class="buy">
+      <img src="${esc(i.image||"")}" alt="" referrerpolicy="no-referrer">
+      <div style="min-width:0"><b style="font-weight:600">${esc(i.name)}</b>
+        <div class="kv"><span>Tamanho <b>${esc(i.size||"único")}</b></span><span>Cor <b>${esc(i.color||"-")}</b></span><span>Qtd <b>${i.qty}</b></span><span>Fonte <b>${esc(i.source_name||"-")}</b></span><span>Custo <b>${i.source_price_cents?brl(i.source_price_cents*i.qty):"-"}</b></span><span>Vendido <b>${brl(i.price_cents*i.qty)}</b></span></div>
+        ${i.source_notes?`<div class="note">${esc(i.source_notes)}</div>`:""}
+        <div class="acts">${i.source_url?`<a class="mini solid" href="${esc(i.source_url)}" target="_blank" rel="noopener">Abrir produto na ${esc(i.source_name||"fonte")} ↗</a><button class="mini" data-copy="${esc(i.source_url)}">Copiar link</button>`:`<span class="muted" style="font-size:12.5px">Produto sem link de fonte cadastrado.</span>`}</div>
+      </div></div>`).join("")}</div>
+      <div class="calc" style="margin-top:10px"><span>Custo total na fonte <b style="color:var(--bone)">${brl(src)}</b></span><span>Recebido ${brl(o.total_cents)}</span><span>Lucro estimado <b>${brl(lucro)}</b></span></div>
+      <p style="margin:14px 0 6px;font-size:13.5px"><b>Na Shein, entregue no endereço de vocês</b> (não no do cliente):</p>
+      ${recvAddr?`<div class="copybox">${esc(recvAddr).replace(/\n/g,"<br>")}<button class="mini cp" data-copy="${esc(recvAddr)}">Copiar</button></div>`:`<div class="note">Cadastre o endereço de vocês em <b>Configurações → Endereço de recebimento</b> para ele aparecer aqui pronto para copiar.</div>`}
+      <div class="two" style="margin-top:12px"><div class="f"><label for="o-sup">Nº do pedido na Shein</label><input id="o-sup" value="${esc(o.supplier_order_ref||"")}" placeholder="Ex.: GSH12345678"></div><div class="f"><label for="o-strack">Rastreio da Shein até vocês <span class="muted">(opcional, só vocês veem)</span></label><input id="o-strack" value="${esc(o.supplier_tracking_code||"")}" placeholder="Ex.: LP0012345678"></div>
+        <div class="f" style="grid-column:1/-1"><label for="o-notes">Observações internas</label><input id="o-notes" value="${esc(o.admin_notes||"")}"></div></div>
+      ${o.status==="pago"?`<button class="btn" id="boughtBtn" style="margin-top:12px;width:100%"><span>Comprei na Shein</span><span class="arr">→</span></button>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">Marca como “a caminho de vocês” e avisa o cliente que o pedido está em preparação (e-mail${A.waAuto?" e WhatsApp automático":" e WhatsApp com a mensagem pronta"}).</p>`:""}
+    </div>
+    <div class="step ${o.status==="comprado"?"now":o.status==="pago"?"off":"off"}"><h3>2 · Chegou na casa de vocês?</h3>
+      <p class="muted" style="font-size:13px;margin:0">Quando o pacote da Shein chegar, confiram a peça e marquem aqui. O cliente não recebe aviso nesta etapa.</p>
+      ${o.supplier_tracking_code?`<div class="acts" style="margin-top:10px"><a class="mini" href="https://t.17track.net/pt#nums=${encodeURIComponent(o.supplier_tracking_code)}" target="_blank" rel="noopener">Rastrear pacote da Shein ↗</a></div>`:""}
+      ${o.status==="comprado"?`<div class="chk"><label><input type="checkbox" class="ck2"> Peça certa, no tamanho ${esc(o.items.map(i=>i.size).filter(Boolean).join(", ")||"pedido")} e na cor pedida</label><label><input type="checkbox" class="ck2"> Sem defeito, sem manchas e sem fios soltos</label></div>
+      <button class="btn" id="arrivedBtn" style="margin-top:8px;width:100%"><span>Chegou! Vamos embalar</span><span class="arr">→</span></button>`:""}
+    </div>
+    <div class="step ${o.status==="em_casa"?"now":["pago","comprado"].includes(o.status)?"":"off"}"><h3>3 · Embalar e enviar para o cliente</h3>
+      <div class="chk"><label><input type="checkbox" class="ck3"> Tirar a embalagem, etiquetas e nota da Shein</label><label><input type="checkbox" class="ck3"> Dobrar a peça e colocar na embalagem da Mantoo (saco + adesivo)</label><label><input type="checkbox" class="ck3"> Colocar o cartão de agradecimento</label><label><input type="checkbox" class="ck3"> Gerar a etiqueta do frete (Correios / Melhor Envio) com o endereço abaixo</label></div>
+      <p style="margin:12px 0 6px;font-size:13.5px"><b>Endereço do cliente</b> (para a etiqueta):</p>
+      <div class="copybox" id="addrBox">${esc(addr).replace(/\n/g,"<br>")}<button class="mini cp" data-copy="${esc(addr)}">Copiar</button></div>
+      ${["pago","comprado","em_casa"].includes(o.status)?`<div class="two" style="margin-top:12px">
+        <div class="f"><label for="q-code">Código de rastreio do envio</label><input id="q-code" value="${esc(o.tracking_code||"")}" placeholder="Ex.: AB123456789BR"></div>
+        <div class="f"><label for="q-carrier">Transportadora</label><input id="q-carrier" value="${esc(o.carrier||"")}" placeholder="Correios" list="carriers"></div>
+      </div>
+      <button class="btn" id="shipBtn" style="margin-top:12px;width:100%"><span>Enviado: avisar por e-mail e WhatsApp</span><span class="arr">→</span></button>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">Marca como “Enviado ao cliente”, manda o e-mail com o rastreio e ${A.waAuto?"manda o WhatsApp automático.":"abre o WhatsApp do cliente com a mensagem pronta (é só tocar em enviar)."}</p>`:`<p class="muted" style="font-size:13px;margin:10px 0 0">Rastreio enviado ao cliente: <b class="tnum" style="color:var(--bone)">${esc(o.tracking_code||"-")}</b>${o.carrier?" · "+esc(o.carrier):""}</p>`}
+    </div>
+    <div><h3>Outros status <span class="muted" style="font-weight:400;font-size:12px">(corrigir ou cancelar)</span></h3>
+      <div class="status-set" id="stSet">${["pago","comprado","em_casa","enviado","entregue","cancelado"].map(s=>`<button data-st="${s}" aria-pressed="${o.status===s}">${STATUS[s]}</button>`).join("")}</div>
+      <div class="two" style="margin-top:12px" id="trackFields">
+        <div class="f"><label for="o-code">Código de rastreio</label><input id="o-code" value="${esc(o.tracking_code||"")}" placeholder="Ex.: AB123456789BR"></div>
+        <div class="f"><label for="o-carrier">Transportadora</label><input id="o-carrier" value="${esc(o.carrier||"")}" placeholder="Correios, Jadlog, Loggi…" list="carriers"><datalist id="carriers"><option>Correios</option><option>Jadlog</option><option>Loggi</option><option>J&T Express</option><option>Total Express</option></datalist></div>
+        <div class="f" style="grid-column:1/-1"><label for="o-turl">Link de rastreio <span class="muted">(opcional; sem ele usamos o site dos Correios)</span></label><input id="o-turl" value="${esc(o.tracking_url||"")}" placeholder="https://"></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px"><label class="switch"><input type="checkbox" id="o-mail" checked> Avisar por e-mail</label><label class="switch"><input type="checkbox" id="o-wa" checked> Avisar por WhatsApp</label></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn sm" id="saveOrder"><span>Salvar e avisar</span></button>
+        <a class="mini wa" id="waBtn" href="${wa.url}" target="_blank" rel="noopener" style="height:40px;padding:0 16px">Abrir WhatsApp: “${STATUS[o.status]}”</a>
+        <button class="mini" style="height:40px" data-copy="${esc(wa.text)}">Copiar mensagem</button></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">WhatsApp do cliente: <span class="tnum">${esc(o.phone)}</span> · E-mail: ${esc(o.email)}</p>
+    </div>
+    <div><h3>Avisos enviados</h3><div class="log">${logs.length?logs.map(l=>`<div><span class="${l.ok?"ok":"no"}">${l.ok?"✓":"✕"}</span><span class="mono" style="font-size:10px">${l.channel==="whatsapp"?"WHATSAPP":"E-MAIL"}</span><span>${esc({recebido:"Pedido recebido",comprado:"Em preparação",enviado:"Enviado",entregue:"Entregue",cancelado:"Cancelado"}[l.kind]||l.kind)}</span><span>${new Date(l.at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</span>${l.ok?"":`<span style="color:var(--bad)">${esc(l.detail)}</span>`}</div>`).join(""):'<div>Nenhum aviso ainda.</div>'}</div>
+      ${o.payment_status==="pago"?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="mini" data-resend="recebido">Reenviar “pedido recebido”</button>${A.waAuto?"":`<a class="mini wa" href="${waLink(o,"pago").url}" target="_blank" rel="noopener">WhatsApp “pedido recebido”</a>`}${!["pago","em_casa"].includes(o.status)?`<button class="mini" data-resend="${o.status}">Reenviar “${STATUS[o.status]}”</button>`:""}</div>`:""}
+    </div>
+  </div>`;
+  let st = o.status;
+  $$("#stSet button").forEach(b=>b.onclick=()=>{ st=b.dataset.st; $$("#stSet button").forEach(x=>x.setAttribute("aria-pressed",x===b)); const w=waLink({...o,status:st,tracking_code:$("#o-code").value,carrier:$("#o-carrier").value,tracking_url:$("#o-turl").value}); $("#waBtn").href=w.url; $("#waBtn").textContent=`Abrir WhatsApp: “${STATUS[st]}”`; $("#waBtn").nextElementSibling.dataset.copy=w.text; });
+  const saveAndNotify = async (patch, btn) => {
+    const sendMail = patch.send_email !== false, sendWa = patch.send_whatsapp !== false;
+    const changed = patch.status !== o.status;
+    // WhatsApp manual: abre a conversa já no clique (antes de esperar o servidor) para o navegador não bloquear
+    let win = null;
+    const waMsg = waLink({...o, ...patch}, patch.status);
+    if(changed && sendWa && !A.waAuto && !["pago","em_casa"].includes(patch.status)){ try{ win = window.open(waMsg.url, "_blank"); if(win) win.opener = null; }catch{} }
+    btn.disabled = true;
+    const r = await callFn("order-status", {order_id:o.id, ...patch});
+    btn.disabled = false;
+    if(r.demo){ Object.assign(o, patch); toast(patch.status==="em_casa"?"Prévia: marcado como “chegou”. Agora é embalar e enviar.":`Prévia: status “${STATUS[patch.status]}”. Na loja publicada o e-mail sai sozinho${A.waAuto?" e o WhatsApp também":" e o WhatsApp abre com a mensagem pronta"}.`); A.ofilter=patch.status; return ordersView(); }
+    if(r.error){ toast({PEDIDO_NAO_PAGO:"Esse pedido ainda não foi pago.",SEM_PERMISSAO:"Sem permissão."}[r.error]||r.error, true); return; }
+    Object.assign(o, r.order);
+    const parts = [];
+    if(r.mail?.email) parts.push(r.mail.email.ok ? "e-mail enviado" : "e-mail falhou ("+r.mail.email.detail+")");
+    if(r.mail?.whatsapp) parts.push(r.mail.whatsapp.ok ? "WhatsApp enviado" : "WhatsApp falhou ("+r.mail.whatsapp.detail+")");
+    else if(win) parts.push("WhatsApp aberto, toque em enviar");
+    else if(changed && sendWa && !A.waAuto && !["pago","em_casa"].includes(patch.status)) parts.push(`WhatsApp bloqueado pelo navegador: use o botão “Abrir WhatsApp”`);
+    const bad = (r.mail?.email && !r.mail.email.ok) || (r.mail?.whatsapp && !r.mail.whatsapp.ok);
+    toast("Salvo" + (parts.length ? ": " + parts.join(" · ") : ".") , bad);
+    ordersView();
+  };
+  const base = () => ({supplier_order_ref:$("#o-sup").value.trim(), supplier_tracking_code:$("#o-strack").value.trim(), admin_notes:$("#o-notes").value.trim()});
+  if($("#boughtBtn")) $("#boughtBtn").onclick = () => saveAndNotify({status:"comprado", ...base(), send_email:true, send_whatsapp:true}, $("#boughtBtn"));
+  if($("#arrivedBtn")) $("#arrivedBtn").onclick = () => {
+    if($$(".ck2").some(c=>!c.checked)) return toast("Confiram a peça e marquem os dois itens antes.", true);
+    saveAndNotify({status:"em_casa", ...base(), send_email:false, send_whatsapp:false}, $("#arrivedBtn"));
+  };
+  if($("#shipBtn")) $("#shipBtn").onclick = () => {
+    const code = $("#q-code").value.trim();
+    if(!code){ $("#q-code").setAttribute("aria-invalid","true"); $("#q-code").focus(); toast("Coloque o código de rastreio.",true); return; }
+    saveAndNotify({status:"enviado", tracking_code:code, carrier:$("#q-carrier").value.trim()||"Correios", tracking_url:$("#o-turl").value.trim(), ...base(), send_email:true, send_whatsapp:true}, $("#shipBtn"));
+  };
+  $("#saveOrder").onclick = () => {
+    if(st==="enviado" && !$("#o-code").value.trim()){ $("#o-code").setAttribute("aria-invalid","true"); $("#o-code").focus(); toast("Coloque o código de rastreio para marcar como enviado.",true); return; }
+    saveAndNotify({status:st, tracking_code:$("#o-code").value.trim(), carrier:$("#o-carrier").value.trim(), tracking_url:$("#o-turl").value.trim(), ...base(), send_email:$("#o-mail").checked, send_whatsapp:$("#o-wa").checked}, $("#saveOrder"));
+  };
+  $$("[data-resend]").forEach(b=>b.onclick=async()=>{ b.disabled=true; const r=await callFn("order-status",{order_id:o.id,resend:b.dataset.resend}); b.disabled=false; if(r.demo) return toast("Prévia: nenhum e-mail sai daqui."); toast(r.ok?(A.waAuto?"E-mail e WhatsApp reenviados.":"E-mail reenviado."):"Falhou: "+(r.detail||r.error), !r.ok); if(r.ok) loadTab(); });
+}
+document.addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]"); if(!c) return;
+  try{ await navigator.clipboard.writeText(c.dataset.copy); toast("Copiado."); }catch{ const t=document.createElement("textarea"); t.value=c.dataset.copy; document.body.append(t); t.select(); try{document.execCommand("copy"); toast("Copiado.");}catch{toast("Selecione e copie manualmente.",true)} t.remove(); }
+});
+
+/* ---------- produtos ---------- */
+function productsView(){
+  const q = A.pq||"";
+  const list = A.prods.filter(p=>!q || p.name.toLowerCase().includes(q.toLowerCase()));
+  $("#tabBody").innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0 14px">
+      <div><div class="mono muted">${A.prods.length} cadastrados · ${A.prods.filter(p=>p.active).length} no ar</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="search" style="margin:0"><input id="pq" type="search" placeholder="Buscar produto" value="${esc(q)}"></label><button class="btn sm" id="newProd"><span>+ Novo produto</span></button></div>
+    </div>
+    <div class="tbl-wrap"><table class="ptable"><thead><tr><th></th><th>Produto</th><th>Categoria</th><th>Custo na fonte</th><th>Preço</th><th>Margem</th><th>No ar</th><th></th></tr></thead><tbody>
+    ${list.map(p=>{ const s=A.sources[p.id]||{}; const m=s.source_price_cents?p.price_cents-s.source_price_cents:null; return `<tr>
+      <td><img src="${esc(coverOf(p))}" alt="" referrerpolicy="no-referrer"></td>
+      <td style="min-width:180px"><b style="font-weight:500">${esc(p.name)}</b><div class="mono muted" style="font-size:10px">${esc((p.sizes||[]).join(" · ")||"tamanho único")}</div></td>
+      <td>${esc(catLabel(p.category))}</td>
+      <td class="tnum">${s.source_price_cents?brl(s.source_price_cents):"-"} ${s.source_url?`<a class="mono muted" href="${esc(s.source_url)}" target="_blank" rel="noopener" style="font-size:10px">${esc(s.source_name||"fonte")} ↗</a>`:""}</td>
+      <td class="tnum">${brl(p.price_cents)}</td>
+      <td class="tnum" style="color:var(--ok)">${m!=null?brl(m):"-"}</td>
+      <td><label class="switch"><input type="checkbox" data-act="${p.id}" ${p.active?"checked":""} aria-label="Produto no ar"></label></td>
+      <td><button class="mini" data-ed="${p.id}">Editar</button></td></tr>`}).join("")}
+    </tbody></table></div>`;
+  $("#pq").oninput = e => { A.pq=e.target.value; productsView(); $("#pq").focus(); $("#pq").setSelectionRange(99,99); };
+  $("#newProd").onclick = () => { A.edit="new"; productForm("new"); };
+  $$("[data-ed]").forEach(b=>b.onclick=()=>{ A.edit=b.dataset.ed; productForm(A.edit); });
+  $$("[data-act]").forEach(i=>i.onchange=async()=>{ const p=A.prods.find(x=>x.id===i.dataset.act); p.active=i.checked; if(DEMO) return toast("Prévia: só nesta tela."); const {error}=await sb.from("products").update({active:i.checked}).eq("id",p.id); toast(error?error.message:(i.checked?"Produto no ar.":"Produto escondido da loja."), !!error); });
+}
+const BOOKMARKLET = `javascript:(()=>{try{const g=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch(e){return null}}).flat().find(x=>x&&/Product/.test(x['@type']));if(!g){alert('Abra a página de um produto.');return}const v=g.hasVariant||[];const pr=v.map(x=>+x.offers.price).concat(g.offers?[+g.offers.price||+g.offers.highPrice||0]:[]).filter(Boolean);const d={mantoo:1,name:g.name,url:location.href.split('?')[0],color:g.color||'',images:(g.image||[]).slice(0,6),sizes:[...new Set(v.map(x=>x.size).filter(Boolean))],price:Math.max(...pr),source:location.hostname.includes('shein')?'Shein':location.hostname};const t=JSON.stringify(d);navigator.clipboard.writeText(t).then(()=>alert('Copiado! Volte ao painel da Mantoo e clique em Colar da Shein.'),()=>prompt('Copie este texto:',t))}catch(e){alert('Não deu: '+e.message)}})()`;
+const SIZE_MAP = {XS:"PP",S:"P",M:"M",L:"G",XL:"GG",XXL:"XGG","2XL":"XGG",XXXL:"XXGG","3XL":"XXGG"};
+function priceX2(src){ return Math.round((Math.ceil((src*2+0.1)/10)*10-0.10)*100); }
+/* Capa padrão: recorta a peça e monta no fundo de estúdio da vitrine (igual às capas iniciais) */
+let _bgr = null;
+async function makeCover(url, say){
+  if(!_bgr) _bgr = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+  say("Baixando a foto…");
+  const src = await (await fetch(url,{mode:"cors"})).blob();
+  say("Recortando a peça…");
+  const cutBlob = await _bgr.removeBackground(src,{output:{format:"image/png"},progress:(k,c,t)=>{ if(t) say("Preparando recortador "+Math.round(c/t*100)+"%"); }});
+  const cut = await createImageBitmap(cutBlob);
+  // caixa útil (alfa > 60)
+  const tc = new OffscreenCanvas(cut.width, cut.height), tx = tc.getContext("2d"); tx.drawImage(cut,0,0);
+  const d = tx.getImageData(0,0,cut.width,cut.height).data; let x0=cut.width,y0=cut.height,x1=0,y1=0;
+  for(let y=0;y<cut.height;y+=2) for(let x=0;x<cut.width;x+=2){ if(d[(y*cut.width+x)*4+3]>60){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<=x0) throw new Error("não encontrei a peça na foto");
+  const W=1000,H=1250, cw0=x1-x0, ch0=y1-y0, sc=Math.min(W*.8/cw0, H*.74/ch0), cw=cw0*sc, ch=ch0*sc, x=(W-cw)/2, y=Math.max(H*.06, H*.47-ch/2);
+  const c = new OffscreenCanvas(W,H), g = c.getContext("2d");
+  const lin = g.createLinearGradient(0,0,0,H); lin.addColorStop(0,"rgb(236,235,232)"); lin.addColorStop(1,"rgb(220,219,215)"); g.fillStyle=lin; g.fillRect(0,0,W,H);
+  const rad = g.createRadialGradient(W/2,H*.43,20,W/2,H*.43,W*.55); rad.addColorStop(0,"rgba(246,245,243,.85)"); rad.addColorStop(1,"rgba(246,245,243,0)"); g.fillStyle=rad; g.fillRect(0,0,W,H);
+  g.save(); g.filter="blur(22px)"; g.fillStyle="rgba(40,38,35,.43)"; g.beginPath(); g.ellipse(W/2, y+ch+4, cw*.42, 22, 0, 0, Math.PI*2); g.fill(); g.restore();
+  g.save(); g.filter="blur(16px) brightness(0)"; g.globalAlpha=.3; g.drawImage(cut,x0,y0,cw0,ch0,x+6,y+14,cw,ch); g.restore();
+  g.drawImage(cut,x0,y0,cw0,ch0,x,y,cw,ch);
+  return await c.convertToBlob({type:"image/webp",quality:.86});
+}
+function productForm(id){
+  const p = id==="new" ? {name:"",category:"",description:"",price_cents:0,compare_at_cents:null,images:[],sizes:[],colors:[],active:true,featured:false} : A.prods.find(x=>x.id===id);
+  const s = id==="new" ? {source_name:"Shein",source_url:"",source_price_cents:null,source_notes:""} : (A.sources[id]||{source_name:"Shein"});
+  let imgs = [...(p.images||[])]; let cover = p.cover || ""; let coverSrc = 0;
+  const cats = [...new Set(Object.keys(CATS).concat(A.prods.map(x=>x.category)))];
+  $("#tabBody").innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 14px;flex-wrap:wrap">
+      <button class="back mono" style="padding:0" id="backList">← Produtos</button>
+      ${id!=="new"?`<button class="mini" id="delProd" style="color:var(--bad)">Excluir produto</button>`:""}</div>
+    <div class="split" style="grid-template-columns:1fr 340px">
+      <form class="panel" id="pForm" novalidate>
+        <h2>${id==="new"?"Novo produto":"Editar produto"}</h2>
+        <div><h3>Fonte (só vocês veem)</h3>
+          <div class="copybox" style="display:grid;gap:10px"><div style="font-size:13px">Para preencher sozinho: arraste o botão amarelo para a barra de favoritos uma vez. Na página do produto na Shein, clique nele e depois em <b>Colar da Shein</b> aqui.</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="bm" href="${esc(BOOKMARKLET)}" onclick="event.preventDefault();toast('Arraste este botão para a barra de favoritos.')">★ Mantoo: copiar produto</a><button type="button" class="mini solid" id="pasteBtn" style="height:36px">Colar da Shein</button></div>
+            <textarea id="pasteArea" hidden placeholder="Cole aqui (Ctrl+V)" style="background:var(--char);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:70px"></textarea>
+          </div>
+          <div class="two" style="margin-top:12px">
+            <div class="f"><label for="p-src">Loja de origem</label><input id="p-src" value="${esc(s.source_name||"Shein")}" list="srcs"><datalist id="srcs"><option>Shein</option><option>AliExpress</option><option>Shopee</option><option>Mercado Livre</option></datalist></div>
+            <div class="f"><label for="p-cost">Preço na fonte (R$)</label><input id="p-cost" inputmode="decimal" value="${s.source_price_cents?(s.source_price_cents/100).toFixed(2).replace(".",","):""}" placeholder="Ex.: 71,96"></div>
+            <div class="f" style="grid-column:1/-1"><label for="p-url">Link do produto na fonte</label><input id="p-url" value="${esc(s.source_url||"")}" placeholder="https://br.shein.com/..."></div>
+            <div class="f" style="grid-column:1/-1"><label for="p-notes">Notas para a compra</label><input id="p-notes" value="${esc(s.source_notes||"")}" placeholder="Ex.: cor na fonte, tabela de tamanhos"></div>
+          </div></div>
+        <div><h3>Na loja</h3><div class="two">
+          <div class="f" style="grid-column:1/-1"><label for="p-name">Nome na loja</label><input id="p-name" value="${esc(p.name)}" required placeholder="Ex.: Camiseta Boxy Heavy"></div>
+          <div class="f"><label for="p-price">Preço de venda (R$)</label><input id="p-price" inputmode="decimal" value="${p.price_cents?(p.price_cents/100).toFixed(2).replace(".",","):""}" required><span class="hint" id="x2hint"></span></div>
+          <div class="f"><label for="p-cmp">Preço “de” riscado (R$, opcional)</label><input id="p-cmp" inputmode="decimal" value="${p.compare_at_cents?(p.compare_at_cents/100).toFixed(2).replace(".",","):""}"></div>
+          <div class="f"><label for="p-cat">Categoria</label><input id="p-cat" value="${esc(p.category)}" list="cats" required placeholder="moletons, tenis, oculos…"><datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("")}</datalist></div>
+          <div class="f"><label for="p-color">Cor</label><input id="p-color" value="${esc((p.colors||[]).join(", "))}" placeholder="Preto"></div>
+          <div class="f" style="grid-column:1/-1"><label for="p-sizes">Tamanhos (separe por vírgula; vazio = tamanho único)</label><input id="p-sizes" value="${esc((p.sizes||[]).join(", "))}" placeholder="P, M, G, GG"></div>
+          <div class="f" style="grid-column:1/-1"><label for="p-desc">Descrição</label><textarea id="p-desc">${esc(p.description||"")}</textarea></div>
+        </div></div>
+        <div><h3>Capa da vitrine (fundo padrão)</h3>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+            <div style="width:120px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--studio);flex:0 0 auto" id="coverBox"></div>
+            <div style="display:grid;gap:10px;flex:1;min-width:220px">
+              <p class="muted" style="margin:0;font-size:13px">Todas as peças aparecem na vitrine com o mesmo fundo de estúdio. Clique numa foto abaixo para escolher a base (prefira a foto só da peça, sem pessoa) e gere a capa. Leva uns 20 segundos na primeira vez.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mini solid" id="genCover" style="height:36px">Gerar capa padrão</button>${"" }<button type="button" class="mini" id="rmCover" style="height:36px">Tirar capa</button></div>
+              <span class="mono muted" id="coverStatus" style="font-size:10.5px"></span>
+            </div>
+          </div>
+        </div>
+        <div><h3>Fotos da página do produto (clique para usar como base da capa)</h3>
+          <div class="imgs-edit" id="imgsEd"></div>
+          <div class="two" style="margin-top:10px"><div class="f"><label for="p-imgurl">Adicionar por link</label><input id="p-imgurl" placeholder="https://… e Enter"></div>
+            <div class="f"><label for="p-file">Enviar do computador</label><input id="p-file" type="file" accept="image/*" multiple style="padding-top:10px"></div></div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap"><label class="switch"><input type="checkbox" id="p-active" ${p.active?"checked":""}> No ar</label><label class="switch"><input type="checkbox" id="p-feat" ${p.featured?"checked":""}> Destaque no topo da loja</label></div>
+        <p class="form-err" id="pErr"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="pSave"><span>${id==="new"?"Cadastrar produto":"Salvar alterações"}</span></button>
+          ${id!=="new"?`<button type="button" class="btn ghost" id="copyImgs"><span>Guardar fotos na loja</span></button>`:""}</div>
+      </form>
+      <aside class="panel" style="position:sticky;top:20px"><h3>Prévia do card</h3><div id="pPrev"></div><div class="calc" id="pCalc"></div></aside>
+    </div>`;
+  const num = v => { const n = parseFloat(String(v).replace(/\./g,"").replace(",",".")); return isNaN(n)?null:n; };
+  const fmt = c => (c/100).toFixed(2).replace(".",",");
+  const drawCover = () => { $("#coverBox").innerHTML = cover ? `<img src="${esc(cover)}" alt="Capa" style="width:100%;height:100%;object-fit:cover">` : `<div class="mono muted" style="display:grid;place-items:center;height:100%;font-size:10px;text-align:center;padding:8px">sem capa<br>usa a 1ª foto</div>`; prev(); };
+  const drawImgs = () => { if(coverSrc>=imgs.length) coverSrc=0; $("#imgsEd").innerHTML = imgs.map((u,i)=>`<figure style="${i===coverSrc?"outline:2px solid var(--warn);outline-offset:2px;border-radius:4px":""}"><img data-cs="${i}" style="cursor:pointer" src="${esc(u)}" alt="" referrerpolicy="no-referrer"><button type="button" data-di="${i}" aria-label="Remover foto">✕</button>${i?`<button type="button" data-ml="${i}" aria-label="Mover para a esquerda" style="left:2px;right:auto">←</button>`:""}</figure>`).join("") || `<span class="muted" style="font-size:13px">Nenhuma foto ainda.</span>`; prev(); };
+  const prev = () => {
+    const price = Math.round((num($("#p-price").value)||0)*100), cost = Math.round((num($("#p-cost").value)||0)*100), cmp = Math.round((num($("#p-cmp").value)||0)*100);
+    $("#pPrev").innerHTML = cardHTML({slug:"x",name:$("#p-name").value||"Nome do produto",category:$("#p-cat").value,price_cents:price,compare_at_cents:cmp||null,images:imgs,cover,sizes:[]}).replace('tabindex="0"','');
+    $("#pCalc").innerHTML = cost ? `<span>Custo ${brl(cost)}</span><span>Venda ${brl(price)}</span><span>Margem <b>${brl(price-cost)}</b></span>` : "";
+    $("#x2hint").textContent = cost ? `Preço × 2 sugerido: R$ ${fmt(priceX2(cost/100))}` : "";
+  };
+  $("#p-cost").addEventListener("input", () => { const c=num($("#p-cost").value); if(c && (!p.price_cents || id==="new")){ $("#p-price").value=fmt(priceX2(c)); const v=priceX2(c)/100*1.4; $("#p-cmp").value=fmt(Math.round((Math.ceil((v+0.1)/10)*10-0.10)*100)); } prev(); });
+  ["#p-price","#p-name","#p-cat","#p-cmp"].forEach(s=>$(s).addEventListener("input",prev));
+  $("#imgsEd").addEventListener("click", e => { const c=e.target.closest("[data-cs]"); if(c){ coverSrc=+c.dataset.cs; drawImgs(); } });
+  $("#rmCover").onclick = () => { cover=""; drawCover(); };
+  $("#genCover").onclick = async () => {
+    const st=$("#coverStatus"), b=$("#genCover"); if(!imgs.length) return toast("Adicione uma foto primeiro.",true);
+    b.disabled=true;
+    try{
+      st.textContent="Carregando o recortador…";
+      const blob = await makeCover(imgs[coverSrc], m=>st.textContent=m);
+      if(DEMO){ cover = URL.createObjectURL(blob); st.textContent="Capa gerada (prévia: não é salva)."; drawCover(); return; }
+      st.textContent="Enviando…";
+      const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2,7)}.webp`;
+      const {error} = await sb.storage.from("product-images").upload(path, blob, {contentType:"image/webp"});
+      if(error) throw error;
+      cover = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl; st.textContent="Capa pronta. Clique em salvar."; drawCover();
+    }catch(err){ st.textContent=""; toast("Não deu para gerar a capa: "+(err.message||err),true); }
+    finally{ b.disabled=false; }
+  };
+  $("#imgsEd").onclick = e => { const d=e.target.closest("[data-di]"); if(d){ imgs.splice(+d.dataset.di,1); drawImgs(); } const m=e.target.closest("[data-ml]"); if(m){ const i=+m.dataset.ml; [imgs[i-1],imgs[i]]=[imgs[i],imgs[i-1]]; drawImgs(); } };
+  $("#p-imgurl").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); const u=e.target.value.trim(); if(/^https?:\/\//.test(u)){ imgs.push(u); e.target.value=""; drawImgs(); } } });
+  $("#p-file").onchange = async e => {
+    if(DEMO){ for(const f of e.target.files) imgs.push(URL.createObjectURL(f)); drawImgs(); return; }
+    for(const f of e.target.files){
+      const path = `upload/${Date.now()}-${f.name.replace(/[^a-z0-9.]+/gi,"-").toLowerCase()}`;
+      const {error} = await sb.storage.from("product-images").upload(path, f, {contentType:f.type});
+      if(error){ toast("Falha ao enviar "+f.name+": "+error.message, true); continue; }
+      imgs.push(sb.storage.from("product-images").getPublicUrl(path).data.publicUrl); drawImgs();
+    }
+    e.target.value = "";
+  };
+  const applyImport = txt => {
+    let d; try{ d = JSON.parse(txt); }catch{ toast("Isso não parece o texto copiado pelo botão ★ Mantoo.", true); return; }
+    if(!d.mantoo){ toast("Use o botão ★ Mantoo na página do produto.", true); return; }
+    $("#p-src").value = d.source||"Shein"; $("#p-url").value = d.url||""; $("#p-cost").value = d.price?String(d.price.toFixed(2)).replace(".",","):"";
+    const mapped = (d.sizes||[]).map(x=>SIZE_MAP[x.toUpperCase()]||x.replace(/^(BR|EUR)/,"")).filter((v,i,a)=>a.indexOf(v)===i);
+    const usedMap = (d.sizes||[]).some(x=>SIZE_MAP[x.toUpperCase()]);
+    $("#p-notes").value = [d.color&&"Cor na fonte: "+d.color, usedMap&&"Tamanhos: PP=XS · P=S · M=M · G=L · GG=XL · XGG=XXL", (d.sizes||[]).some(x=>/^EUR/.test(x))&&"Tênis: tamanho na fonte em EUR"].filter(Boolean).join(". ");
+    if(!$("#p-name").value) $("#p-name").value = d.name.split(/[,|]/)[0].slice(0,60);
+    $("#p-color").value = d.color||""; $("#p-sizes").value = mapped.filter(x=>!/único/i.test(x)).join(", ");
+    imgs = d.images||[]; drawImgs();
+    $("#p-cost").dispatchEvent(new Event("input"));
+    toast("Dados da Shein colados. Revise o nome e a categoria.");
+  };
+  $("#pasteBtn").onclick = async () => { try{ const t = await navigator.clipboard.readText(); applyImport(t); }catch{ const a=$("#pasteArea"); a.hidden=false; a.focus(); } };
+  $("#pasteArea").addEventListener("paste", e => { setTimeout(()=>applyImport(e.target.value),0); });
+  $("#backList").onclick = () => { A.edit=null; productsView(); };
+  if($("#delProd")) $("#delProd").onclick = function(){ if(this.dataset.sure!=="1"){ this.dataset.sure="1"; this.textContent="Clique de novo para excluir de vez"; return; } (async()=>{ if(!DEMO){ const {error}=await sb.from("products").delete().eq("id",id); if(error) return toast(error.message,true);} A.prods=A.prods.filter(x=>x.id!==id); A.edit=null; toast("Produto excluído."); productsView(); })(); };
+  if($("#copyImgs")) $("#copyImgs").onclick = async () => { const b=$("#copyImgs"); b.disabled=true; const r = await callFn("copy-images",{product_id:id,urls:imgs}); b.disabled=false; if(r.demo) return toast("Prévia: na loja publicada as fotos são copiadas para o seu Storage."); if(r.images){ imgs=r.images; p.images=r.images; drawImgs(); toast("Fotos guardadas no Storage da loja."); } else toast(r.error||"Falhou.",true); };
+  $("#pForm").onsubmit = async e => {
+    e.preventDefault(); const err=$("#pErr"); err.textContent="";
+    const name=$("#p-name").value.trim(), cat=$("#p-cat").value.trim().toLowerCase(), price=num($("#p-price").value);
+    if(!name||!cat||!price){ err.textContent="Preencha nome, categoria e preço de venda."; return; }
+    if(!imgs.length){ err.textContent="Adicione pelo menos uma foto."; return; }
+    const slugBase = name.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    const row = { name, category:cat, description:$("#p-desc").value.trim(), price_cents:Math.round(price*100), compare_at_cents:num($("#p-cmp").value)?Math.round(num($("#p-cmp").value)*100):null,
+      images:imgs, cover:cover||null, sizes:$("#p-sizes").value.split(",").map(x=>x.trim()).filter(Boolean), colors:$("#p-color").value.split(",").map(x=>x.trim()).filter(Boolean), active:$("#p-active").checked, featured:$("#p-feat").checked };
+    const srow = { source_name:$("#p-src").value.trim()||"Shein", source_url:$("#p-url").value.trim()||null, source_price_cents:num($("#p-cost").value)?Math.round(num($("#p-cost").value)*100):null, source_notes:$("#p-notes").value.trim()||null };
+    if(DEMO){ if(id==="new"){ const nid="demo-"+Date.now(); A.prods.unshift({...row,id:nid,slug:slugBase}); A.sources[nid]=srow; } else { Object.assign(p,row); A.sources[id]={...s,...srow}; } A.edit=null; toast("Prévia: salvo só nesta tela."); return productsView(); }
+    $("#pSave").disabled = true;
+    let pid = id;
+    if(id==="new"){ row.slug = slugBase+"-"+Math.random().toString(36).slice(2,6); row.sort = (A.prods.reduce((m,x)=>Math.max(m,x.sort||0),0))+1;
+      const {data,error} = await sb.from("products").insert(row).select("id").single(); if(error){ $("#pSave").disabled=false; err.textContent=error.message; return; } pid=data.id; }
+    else { const {error} = await sb.from("products").update(row).eq("id",id); if(error){ $("#pSave").disabled=false; err.textContent=error.message; return; } }
+    const {error:e2} = await sb.from("product_sources").upsert({product_id:pid,...srow,updated_at:new Date().toISOString()});
+    if(e2) toast("Produto salvo, mas a fonte não: "+e2.message, true);
+    if(imgs.some(u=>!u.startsWith(SB_URL))) callFn("copy-images",{product_id:pid,urls:imgs});
+    toast(id==="new"?"Produto cadastrado e no ar.":"Alterações salvas."); A.edit=null; loadTab();
+  };
+  drawImgs(); drawCover();
+}
+
+/* ---------- configurações ---------- */
+function configView(){
+  const st = Object.fromEntries((A.cfg.status||[]).map(x=>[x.key,x]));
+  const dot = k => st[k]?.is_set ? `<span class="ok-dot">● configurado</span> <code class="k">${esc(st[k].hint||"")}</code>` : `<span class="no-dot">● falta</span>`;
+  const S = A.cfg.settings||{};
+  $("#tabBody").innerHTML = `<div class="cfg" style="margin-top:22px">
+    <div class="panel"><h2>Pagamento · Stripe</h2>
+      <p>No Stripe, vá em Desenvolvedores → Chaves de API e copie a <b>chave secreta</b> (começa com <code class="k">sk_live_</code>, ou <code class="k">sk_test_</code> para testar). Depois clique em <b>Conectar webhook</b>: ele avisa a loja quando um pagamento é aprovado.</p>
+      <div class="f"><label for="k-stripe">Chave secreta ${dot("stripe_secret_key")}</label><input id="k-stripe" type="password" placeholder="sk_live_..." autocomplete="off"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-save="stripe_secret_key" data-from="k-stripe"><span>Salvar chave</span></button><button class="btn sm ghost" id="hookBtn"><span>Conectar webhook</span></button><span class="muted" style="font-size:13px;align-self:center">Webhook ${dot("stripe_webhook_secret")}</span></div>
+    </div>
+    <div class="panel"><h2>Balão de promoção</h2>
+      <p>Quando ligado, aparece o balão no topo da loja e os produtos mostram o preço “de” riscado e a % de desconto. Desligado, a loja mostra só o preço atual.</p>
+      <label class="switch"><input type="checkbox" id="p-on" ${promoOn()?"checked":""}> Balão ligado</label>
+      <div class="f"><label for="p-txt">Texto do balão</label><input id="p-txt" value="${esc(S.promo_text||settings.promo_text||"Black Friday · até 40% OFF")}" maxlength="60"></div>
+      <div><button class="btn sm" id="savePromo"><span>Salvar balão</span></button></div>
+    </div>
+    <div class="panel"><h2>WhatsApp automático · Z-API</h2>
+      <p>Sem isso, o painel abre o WhatsApp com a mensagem pronta e vocês só tocam em enviar. Com a Z-API ligada, as mensagens saem sozinhas: “pedido recebido” logo depois do pagamento e cada mudança de status, junto com o e-mail. Crie uma conta em z-api.io, conecte o WhatsApp da loja pelo QR Code e copie os dados da instância.</p>
+      <div class="two"><div class="f"><label for="z-inst">ID da instância ${dot("zapi_instance")}</label><input id="z-inst" autocomplete="off"></div>
+        <div class="f"><label for="z-tok">Token da instância ${dot("zapi_token")}</label><input id="z-tok" type="password" autocomplete="off"></div>
+        <div class="f" style="grid-column:1/-1"><label for="z-ctok">Client-Token da conta (Segurança) ${dot("zapi_client_token")}</label><input id="z-ctok" type="password" autocomplete="off"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><button class="btn sm" id="saveZapi"><span>Salvar WhatsApp</span></button>
+        <div class="f" style="flex:1;min-width:200px"><label for="z-test">Testar no número</label><input id="z-test" placeholder="(47) 99999-9999"></div><button class="btn sm ghost" id="testZapi"><span>Enviar teste</span></button></div>
+    </div>
+    <div class="panel"><h2>E-mails automáticos · Gmail</h2>
+      <p>Os e-mails saem do Gmail da loja. Na conta Google, ative a verificação em 2 etapas e crie uma <b>senha de app</b> em myaccount.google.com/apppasswords. Cole aqui o e-mail e essa senha de 16 letras (não é a senha normal).</p>
+      <div class="two"><div class="f"><label for="k-guser">Gmail que envia ${dot("gmail_user")}</label><input id="k-guser" type="email" placeholder="mantooshop@gmail.com"></div>
+        <div class="f"><label for="k-gpass">Senha de app ${dot("gmail_app_password")}</label><input id="k-gpass" type="password" placeholder="abcd efgh ijkl mnop" autocomplete="off"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" id="saveGmail"><span>Salvar Gmail</span></button><button class="btn sm ghost" id="testMail"><span>Enviar e-mail de teste para mim</span></button></div>
+    </div>
+    <div class="panel"><h2>Endereço de recebimento</h2>
+      <p>Onde vocês recebem as compras da Shein antes de embalar e mandar para o cliente. Aparece pronto para copiar em cada pedido. Só administradores veem.</p>
+      <div class="two">${[["recv_name","Nome de quem recebe"],["recv_cpf","CPF"],["recv_phone","Telefone"],["recv_cep","CEP"],["recv_street","Rua"],["recv_number","Número"],["recv_complement","Complemento"],["recv_district","Bairro"],["recv_city","Cidade"],["recv_state","UF"]].map(([k,l])=>`<div class="f"><label for="r-${k}">${l}</label><input id="r-${k}" data-recv="${k}" value="${esc((A.recv||{})[k]||"")}"></div>`).join("")}</div>
+      <div><button class="btn sm" id="saveRecv"><span>Salvar endereço</span></button></div>
+    </div>
+    <div class="panel"><h2>Loja</h2>
+      <div class="two"><div class="f" style="grid-column:1/-1"><label for="s-del">Prazo de entrega mostrado no site e nos e-mails</label><input id="s-del" value="${esc(S.delivery_text||"")}"></div>
+        <div class="f"><label for="s-mail">E-mail de atendimento</label><input id="s-mail" type="email" value="${esc(S.support_email||"")}"></div>
+        <div class="f"><label for="s-wa">WhatsApp de atendimento</label><input id="s-wa" value="${esc(S.support_whatsapp||"")}" placeholder="(47) 99999-9999"></div></div>
+      <div><button class="btn sm" id="saveSettings"><span>Salvar</span></button></div>
+    </div>
+    <div class="panel"><h2>Administradores</h2>
+      <p>Quem está nesta lista entra no painel com “Primeiro acesso” usando o próprio e-mail.</p>
+      <div class="log">${A.cfg.admins.map(a=>`<div><span class="ok-dot">●</span><span style="color:var(--bone)">${esc(a)}</span>${a.toLowerCase()!==A.user.email.toLowerCase()?`<button class="linkbtn" data-rmadm="${esc(a)}">remover</button>`:'<span class="mono">você</span>'}</div>`).join("")}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><div class="f" style="flex:1;min-width:220px"><label for="a-new">Adicionar e-mail</label><input id="a-new" type="email" placeholder="socio@gmail.com"></div><button class="btn sm" id="addAdm"><span>Adicionar</span></button></div>
+    </div>
+  </div>`;
+  const saveKey = async (key, val) => { if(DEMO){ toast("Prévia: nada é salvo."); return true; } const {error} = await sb.rpc("set_config_value",{p_key:key,p_value:val}); if(error){ toast(error.message,true); return false; } return true; };
+  $$("[data-save]").forEach(b=>b.onclick=async()=>{ const v=$("#"+b.dataset.from).value.trim(); if(!v) return toast("Cole a chave primeiro.",true); if(b.dataset.save==="stripe_secret_key" && !/^(sk|rk)_(live|test)_/.test(v)) return toast("Essa não parece uma chave secreta do Stripe (sk_live_… ou sk_test_…).",true); if(await saveKey(b.dataset.save,v)){ toast("Chave salva."); loadTab(); } });
+  $("#hookBtn").onclick = async () => { const b=$("#hookBtn"); b.disabled=true; const r=await callFn("stripe-setup"); b.disabled=false; if(r.demo) return toast("Prévia: na loja publicada o webhook é criado no seu Stripe."); if(r.ok){ toast(`Webhook conectado (${r.livemode?"modo real":"modo teste"}).`); loadTab(); } else toast(r.error||"Falhou.",true); };
+  $("#saveGmail").onclick = async () => { const u=$("#k-guser").value.trim(), p=$("#k-gpass").value.trim(); if(!u&&!p) return toast("Preencha o Gmail e a senha de app.",true); let ok=true; if(u) ok=await saveKey("gmail_user",u); if(ok&&p) ok=await saveKey("gmail_app_password",p); if(ok){ toast("Gmail salvo."); loadTab(); } };
+  $("#testMail").onclick = async () => { const b=$("#testMail"); b.disabled=true; const r=await callFn("test-email"); b.disabled=false; if(r.demo) return toast("Prévia: nenhum e-mail sai daqui."); toast(r.ok?"E-mail de teste enviado para "+r.to+".":"Falhou: "+(r.error==="EMAIL_NAO_CONFIGURADO"?"configure o Gmail acima.":r.error), !r.ok); };
+  $("#savePromo").onclick = async () => { const txt=$("#p-txt").value.trim()||"Black Friday"; settings.promo_text=txt; if(!DEMO){ const {error}=await sb.from("settings").update({promo_text:txt}).eq("id",1); if(error) return toast(error.message,true); } await setPromo($("#p-on").checked); };
+  $("#saveZapi").onclick = async () => { const a=$("#z-inst").value.trim(), b=$("#z-tok").value.trim(), c=$("#z-ctok").value.trim(); if(!a&&!b&&!c) return toast("Preencha os dados da Z-API.",true); let ok=true; if(a) ok=await saveKey("zapi_instance",a); if(ok&&b) ok=await saveKey("zapi_token",b); if(ok&&c) ok=await saveKey("zapi_client_token",c); if(ok){ toast("WhatsApp salvo."); await loadWaStatus(); loadTab(); } };
+  $("#testZapi").onclick = async () => { const ph=$("#z-test").value.replace(/\D/g,""); if(ph.length<10) return toast("Coloque um número com DDD.",true); const r=await callFn("test-whatsapp",{phone:ph}); if(r.demo) return toast("Prévia: nada é enviado daqui."); toast(r.ok?"Mensagem de teste enviada.":"Falhou: "+(r.error==="WHATSAPP_NAO_CONFIGURADO"?"salve os dados da Z-API primeiro.":r.error), !r.ok); };
+  $("#saveSettings").onclick = async () => { const row={delivery_text:$("#s-del").value.trim()||"10 a 20 dias úteis",support_email:$("#s-mail").value.trim()||null,support_whatsapp:$("#s-wa").value.trim()||null}; if(DEMO) return toast("Prévia: nada é salvo."); const {error}=await sb.from("settings").update(row).eq("id",1); toast(error?error.message:"Salvo.",!!error); if(!error){ settings={...settings,...row}; renderChrome(); } };
+  $("#saveRecv").onclick = async () => { const row={}; $$("[data-recv]").forEach(i=>row[i.dataset.recv]=i.value.trim()||null); row.updated_at=new Date().toISOString(); A.recv={...(A.recv||{}),...row}; if(DEMO) return toast("Prévia: endereço guardado só nesta tela."); const {error}=await sb.from("store_private").upsert({id:1,...row}); toast(error?error.message:"Endereço salvo.",!!error); };
+  $("#addAdm").onclick = async () => { const e=$("#a-new").value.trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return toast("E-mail inválido.",true); if(DEMO){ A.cfg.admins.push(e); return configView(); } const {error}=await sb.from("admins").insert({email:e}); toast(error?error.message:"Administrador adicionado. Ele entra pelo “Primeiro acesso”.",!!error); loadTab(); };
+  $$("[data-rmadm]").forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="confirmar remoção"; return; } if(DEMO){ A.cfg.admins=A.cfg.admins.filter(x=>x!==b.dataset.rmadm); return configView(); } const {error}=await sb.from("admins").delete().eq("email",b.dataset.rmadm); toast(error?error.message:"Removido.",!!error); loadTab(); });
+}
+
+/* ---------- dados de exemplo do painel (só na prévia) ---------- */
+function demoAdminData(){
+  if(A.orders.length) return;
+  A.prods = products.map(p=>({...p,active:true})); A.sources = Object.fromEntries(products.map(p=>[p.id,p._src||{}]));
+  const it = (slug,size,qty=1) => { const p=products.find(x=>x.slug===slug)||products[0]; return {product_id:p.id,name:p.name,size,color:p.colors?.[0],qty,price_cents:p.price_cents,image:p.images?.[0],...(p._src||{})}; };
+  const mk = (n,name,city,uf,items,status,days,extra={}) => { const total=items.reduce((a,i)=>a+i.price_cents*i.qty,0); const d=new Date(Date.now()-days*864e5).toISOString();
+    return {id:"o"+n,number:n,created_at:d,paid_at:status==="aguardando_pagamento"?null:d,status,payment_status:status==="aguardando_pagamento"?"pendente":"pago",customer_name:name,email:name.split(" ")[0].toLowerCase()+"@exemplo.com",phone:"(47) 99876-54"+String(n).slice(-2),cpf:"52998224725",cep:"88330-000",street:"Rua 1500",address_number:String(100+n%50),complement:n%2?"Apto 302":null,district:"Centro",city,state:uf,items,total_cents:total,email_log:status!=="aguardando_pagamento"?[{kind:"recebido",ok:true,detail:"gmail",at:d}]:[],...extra}; };
+  A.orders = [
+    mk(1006,"Exemplo · Lucas Andrade","Balneário Camboriú","SC",[it("camiseta-boxy-heavy-preta","G",2),it("corrente-cubana-aco",null)],"pago",0),
+    mk(1005,"Exemplo · Pedro Martins","Curitiba","PR",[it("moletom-knit-vintage-preto","M"),it("bermuda-cargo-preta","G")],"pago",1),
+    mk(1007,"Exemplo · Matheus Rocha","Itajaí","SC",[it("camiseta-freedom-bordada-preta","M")],"em_casa",5,{supplier_order_ref:"GSH-EXEMPLO2",supplier_tracking_code:"LP00123456789"}),
+    mk(1004,"Exemplo · Gabriel Souza","São Paulo","SP",[it("tenis-chunky-preto-branco","41"),it("oculos-y2k-sport-preto",null)],"comprado",3,{supplier_order_ref:"GSH-EXEMPLO",supplier_tracking_code:"LP00987654321"}),
+    mk(1003,"Exemplo · Rafael Costa","Porto Alegre","RS",[it("polo-texturizada-branca","G")],"enviado",8,{tracking_code:"AB123456789BR",carrier:"Correios"}),
+    mk(1002,"Exemplo · Thiago Lima","Florianópolis","SC",[it("jaqueta-half-zip-preta","GG"),it("pulseira-duo-aco",null)],"entregue",19,{tracking_code:"AB987654321BR",carrier:"Correios"}),
+    mk(1001,"Exemplo · João Pereira","Joinville","SC",[it("chinelo-nuvem-preto","41/42")],"aguardando_pagamento",0),
+  ];
+  A.recv = A.recv || {recv_name:"Exemplo · Enrico Garcia",recv_street:"Rua Exemplo",recv_number:"100",recv_district:"Centro",recv_city:"Balneário Camboriú",recv_state:"SC",recv_cep:"88330-000",recv_phone:"(47) 99999-0000"};
+  A.cfg = {status:[{key:"stripe_secret_key",is_set:false},{key:"stripe_webhook_secret",is_set:false},{key:"gmail_user",is_set:false},{key:"gmail_app_password",is_set:false},{key:"zapi_instance",is_set:false},{key:"zapi_token",is_set:false},{key:"zapi_client_token",is_set:false}],settings,admins:["enrico13garcia@gmail.com"]};
+}
+
+boot();
+</script>
+
+</html>
